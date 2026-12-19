@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Shaadi Card Maker — Online Wedding Card, WhatsApp Par Bhejo</title>
+<meta name="keywords" content="free shaadi card maker, wedding invitation card Hindi, WhatsApp shaadi card, online shaadi card, digital wedding card, shadi card design" />
+<meta name="author" content="Sunil Kumar" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Free Shaadi Card Maker — WhatsApp Wedding Invitation" />
+<meta property="og:description" content="24 Hindi wedding card designs. Naam, date, venue bharo aur WhatsApp par card bhejo." />
+<meta property="og:type" content="website" />
+<meta name="description" content="24 khoobsurat wedding card designs. Dulha-dulhan ka naam, date aur venue bharo, card banao aur WhatsApp par sab rishtedaaron ko bhejo. Paper card ki tension khatam!" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fdf6ec; --surface:#fffdf8; --ink:#3d1420; --muted:#7a5a63;
+    --maroon:#6d0f2b; --maroon2:#8f173c; --gold:#c9962e; --gold2:#e8c268;
+    --line:#eeddc4; --chip:#f7ead2; --wa:#1faa55; --wa-dark:#128c4a;
+    --shadow:0 18px 45px rgba(109,15,43,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#180a10; --surface:#241019; --ink:#f6e8da; --muted:#c9a7ae;
+      --line:#45222f; --chip:#331824; --shadow:0 18px 45px rgba(0,0,0,.5); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Mukta",system-ui,sans-serif;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;color:#fdf3df;
+    background:radial-gradient(900px 480px at 85% -10%,#a81f4a 0%,transparent 60%),
+               radial-gradient(700px 420px at -10% 110%,#7c4a12 0%,transparent 55%),
+               linear-gradient(150deg,#4a081c,#6d0f2b 55%,#57102a);}
+  .hero::before,.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+    border:1.5px solid rgba(232,194,104,.35);box-shadow:0 0 0 26px rgba(232,194,104,.06),0 0 0 54px rgba(232,194,104,.04);}
+  .hero::before{top:-170px;right:-90px}
+  .hero::after{bottom:-200px;left:-110px}
+  .petal{position:absolute;top:-24px;width:13px;height:17px;border-radius:80% 4px 80% 4px;
+    background:linear-gradient(140deg,#ffb03a,#f2762e);opacity:.85;animation:fall linear infinite;pointer-events:none}
+  @keyframes fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(560px) rotate(340deg)}}
+  @media (prefers-reduced-motion:reduce){.petal{display:none}html{scroll-behavior:auto}}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;
+    align-items:center;padding:52px 0 58px}
+  .hero .om{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold2);font-size:1.05rem;letter-spacing:.06em;margin:0 0 10px}
+  .hero h1{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(2.1rem,5.4vw,3.5rem);
+    line-height:1.14;margin:0 0 14px}
+  .hero h1 .script{font-family:"Great Vibes",cursive;color:var(--gold2);font-size:1.28em;line-height:.9}
+  .hero p.lead{font-size:1.12rem;color:#f3ddc4;margin:0 0 24px;max-width:34em}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:999px;
+    border:0;font-weight:700;font-size:1.02rem;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3d2403;box-shadow:0 10px 26px rgba(201,150,46,.4)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fdf3df;border:1.5px solid rgba(232,194,104,.55)}
+  .hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#eed9ba;font-weight:600;font-size:.98rem}
+  .hero-points span::before{content:"✦ ";color:var(--gold2)}
+
+  /* ---------- Card preview ---------- */
+  .card-stage{display:flex;justify-content:center}
+  .wcard{position:relative;width:min(400px,92vw);aspect-ratio:4/5;border-radius:14px;overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.45);text-align:center;isolation:isolate}
+  .wcard .pat{position:absolute;inset:0;z-index:0;opacity:.5}
+  .wcard .frame{position:absolute;inset:14px;border:1.5px solid var(--c-accent);border-radius:9px;z-index:1;pointer-events:none}
+  .wcard .frame::after{content:"";position:absolute;inset:5px;border:.75px solid var(--c-accent);border-radius:6px;opacity:.65}
+  .wcard .corner{position:absolute;width:44px;height:44px;z-index:2;color:var(--c-accent)}
+  .wcard .c-tl{top:8px;left:8px}.wcard .c-tr{top:8px;right:8px;transform:scaleX(-1)}
+  .wcard .c-bl{bottom:8px;left:8px;transform:scaleY(-1)}.wcard .c-br{bottom:8px;right:8px;transform:scale(-1)}
+  .wcard .in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;padding:34px 30px;color:var(--c-ink)}
+  .wcard .ganesh{font-family:"Tiro Devanagari Hindi",serif;font-size:.98rem;color:var(--c-accent);margin:0}
+  .wcard .diya{width:52px;margin:6px 0 2px;color:var(--c-accent)}
+  .wcard .func{font-family:"Tiro Devanagari Hindi",serif;font-size:1.65rem;margin:2px 0 0;letter-spacing:.02em}
+  .wcard .invite{font-size:.92rem;color:var(--c-sub);margin:4px 0 10px;max-width:26em}
+  .wcard .names{font-family:"Great Vibes",cursive;font-size:clamp(2.3rem,9vw,3.1rem);line-height:1.12;margin:0;color:var(--c-ink)}
+  .wcard .names.hindi{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(1.7rem,7vw,2.3rem)}
+  .wcard .sang{font-family:"Tiro Devanagari Hindi",serif;color:var(--c-accent);font-size:1.15rem;margin:2px 0}
+  .wcard .sang::before,.wcard .sang::after{content:" ——— ";font-size:.7rem;vertical-align:middle;opacity:.7}
+  .wcard .date{font-family:"Marcellus",serif;font-size:1.22rem;margin:12px 0 0;letter-spacing:.04em}
+  .wcard .time{color:var(--c-sub);font-weight:600;margin:0}
+  .wcard .venue{font-weight:700;margin:12px 0 0;font-size:1.05rem}
+  .wcard .addr{color:var(--c-sub);margin:0;font-size:.95rem;max-width:27em}
+  .wcard .family{font-family:"Tiro Devanagari Hindi",serif;color:var(--c-accent);margin:14px 0 0;font-size:1rem}
+  .pat-dots{background-image:radial-gradient(var(--c-accent) 1.6px,transparent 1.7px);background-size:26px 26px;opacity:.16!important}
+  .pat-arch{background-image:radial-gradient(circle at 50% 0,transparent 34px,var(--c-accent) 35px,var(--c-accent) 36px,transparent 37px);background-size:74px 52px;opacity:.18!important}
+  .pat-stripes{background-image:repeating-linear-gradient(45deg,var(--c-accent) 0 1px,transparent 1px 18px);opacity:.12!important}
+  .pat-bloom{background-image:radial-gradient(circle at 18% 12%,var(--c-accent) 0 26px,transparent 60px),radial-gradient(circle at 84% 88%,var(--c-accent) 0 30px,transparent 66px),radial-gradient(circle at 88% 14%,var(--c-accent) 0 14px,transparent 40px),radial-gradient(circle at 10% 86%,var(--c-accent) 0 16px,transparent 44px);opacity:.2!important}
+  .pat-none{opacity:0!important}
+
+  /* ---------- Sections ---------- */
+  section{padding:52px 0 8px}
+  h2{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(1.6rem,3.6vw,2.2rem);margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px;max-width:44em;font-size:1.05rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:6px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .step .n{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.15rem;
+    background:linear-gradient(135deg,var(--maroon2),var(--maroon));color:#ffe9c4;margin-bottom:12px}
+  .step h3{margin:0 0 6px;font-size:1.15rem}
+  .step p{margin:0;color:var(--muted)}
+
+  .maker{display:grid;grid-template-columns:1fr 430px;gap:34px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:20px}
+  .panel h3{margin:0 0 4px;font-size:1.22rem}
+  .panel .hint{color:var(--muted);margin:0 0 18px;font-size:.97rem}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label.f{display:block;font-weight:700;font-size:.95rem;margin-bottom:14px}
+  label.f span{display:block;margin-bottom:6px}
+  label.f small{font-weight:500;color:var(--muted)}
+  input[type=text],input[type=date],input[type=time],select,textarea{
+    width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--bg);font-size:1.02rem;outline:none}
+  textarea{min-height:96px;resize:vertical;line-height:1.5}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,46,.22)}
+
+  .designs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .design{border:2px solid transparent;border-radius:14px;padding:0;background:none;text-align:center;min-height:44px}
+  .design .thumb{position:relative;aspect-ratio:4/5;border-radius:11px;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px;
+    box-shadow:0 6px 16px rgba(61,20,32,.18)}
+  .design .thumb::after{content:"";position:absolute;inset:6px;border:1px solid var(--c-accent);border-radius:7px;opacity:.8}
+  .design .t-func{font-family:"Tiro Devanagari Hindi",serif;font-size:.82rem;color:var(--c-accent)}
+  .design .t-names{font-family:"Great Vibes",cursive;font-size:1.28rem;line-height:1.1;color:var(--c-ink)}
+  .design .t-heart{color:var(--c-accent);font-size:.8rem}
+  .design .t-name{display:block;margin-top:7px;font-size:.86rem;font-weight:700;color:var(--ink)}
+  .design[aria-pressed=true] .thumb{outline:3px solid var(--gold);outline-offset:2px}
+  .design[aria-pressed=true] .t-name{color:var(--maroon2)}
+  @media (prefers-color-scheme:dark){.design[aria-pressed=true] .t-name{color:var(--gold2)}}
+
+  .sticky{position:sticky;top:18px}
+  .preview-cap{text-align:center;color:var(--muted);font-weight:600;margin:14px 0 0}
+  .actions{display:grid;gap:11px;margin-top:18px}
+  .btn-wa{background:linear-gradient(135deg,#25c05e,var(--wa-dark));color:#fff;justify-content:center;box-shadow:0 10px 24px rgba(18,140,74,.32)}
+  .btn-maroon{background:linear-gradient(135deg,var(--maroon2),var(--maroon));color:#ffe9c4;justify-content:center}
+  .btn-plain{background:var(--chip);color:var(--ink);justify-content:center;border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+  .nums{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .num{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--line);
+    border-radius:999px;padding:7px 8px 7px 15px;font-weight:700;min-height:40px}
+  .num.sent{background:#dff5e6;border-color:#a8dfbc;color:#0d5c31}
+  @media (prefers-color-scheme:dark){.num.sent{background:#123324;border-color:#1f5c3a;color:#9fe8bb}}
+  .num button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:inherit;font-weight:800;line-height:1}
+  .num .tick{font-size:.85rem}
+  .progress{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:16px;display:none}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#25c05e,var(--wa-dark));transition:width .3s ease}
+  .status{font-weight:700;margin:12px 0 0;min-height:1.4em}
+  .note{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.97rem;margin-top:16px}
+  .note b{color:var(--ink)}
+  .msgbox{white-space:pre-wrap;background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;
+    padding:16px;font-size:.98rem;margin-top:14px;max-height:300px;overflow:auto}
+
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:44px}
+  .why div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .why h3{margin:0 0 6px;font-size:1.12rem}
+  .why p{margin:0;color:var(--muted)}
+  .why .ico{font-size:1.7rem;margin-bottom:8px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);text-align:center}
+  footer .script{font-family:"Great Vibes",cursive;font-size:1.7rem;color:var(--maroon2)}
+  @media (prefers-color-scheme:dark){footer .script{color:var(--gold2)}}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:#2b0d18;color:#ffe9c4;font-weight:700;padding:13px 22px;
+    border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;padding:42px 0 48px;text-align:center}
+    .hero p.lead{margin-inline:auto}.hero-cta,.hero-points{justify-content:center}
+    .maker{grid-template-columns:1fr}
+    .sticky{position:static;order:-1}
+    .steps,.why{grid-template-columns:1fr}
+    .designs{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:480px){
+    .grid2{grid-template-columns:1fr}
+    .designs{grid-template-columns:repeat(3,1fr);gap:9px}
+    .design .t-names{font-size:1.05rem}
+    .panel{padding:19px}
+    section{padding-top:40px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="om">॥ श्री गणेशाय नमः ॥</p>
+      <h1>शादी का कार्ड,<br /><span class="script">ab phone se</span><br />sabko bhejo!</h1>
+      <p class="lead">Paper card chhapwane aur courier karne ki tension khatam. Design chuno, dulha-dulhan ka naam aur date bharo — aur card WhatsApp par Delhi, Mumbai, gaon — har jagah ke rishtedaaron ko bhejo.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#maker">💌 Apna Card Banao</a>
+        <a class="btn btn-ghost" href="#designs">24 Designs Dekho</a>
+      </div>
+      <div class="hero-points">
+        <span>Bilkul Free</span><span>2 Minute Mein Taiyaar</span><span>WhatsApp Par Turant Bhejo</span>
+      </div>
+    </div>
+    <div class="card-stage" id="heroStage" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-label="Kaise kaam karta hai">
+    <h2>Sirf 3 step mein card taiyaar</h2>
+    <p class="sub">Koi printing nahi, koi courier nahi, koi intezaar nahi. Ghar baithe card banao aur pure parivaar ko bhej do.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Design chuno</h3><p>24 khoobsurat designs — Royal Maroon se Haldi Yellow tak. Jo pasand aaye, uspar tap karo.</p></div>
+      <div class="step"><div class="n">2</div><h3>Details bharo</h3><p>Dulha-dulhan ke naam, shaadi ki date, time aur venue ka address. Card saath-saath banta jayega.</p></div>
+      <div class="step"><div class="n">3</div><h3>WhatsApp par bhejo</h3><p>Sabke number ek saath daalo, phir ek button se ek-ek karke WhatsApp par bhejte jao — number dobara likhne ki jhanjhat nahi.</p></div>
+    </div>
+  </section>
+
+  <section id="maker" aria-label="Card maker">
+    <h2>Apna card banao</h2>
+    <p class="sub">Neeche details bharo — right side (phone par upar) card live banta dikhega. Naam Hindi ya English, dono chalega.</p>
+
+    <div class="maker">
+      <div>
+        <div class="panel" id="designs">
+          <h3>🎨 Step 1 — Design chuno <small style="color:var(--muted);font-weight:600">(24 designs)</small></h3>
+          <p class="hint">Har design ka rang aur style alag hai. Tap karte hi card badal jayega.</p>
+          <div class="designs" id="designGrid" role="group" aria-label="Card designs"></div>
+        </div>
+
+        <div class="panel">
+          <h3>✍️ Step 2 — Details bharo</h3>
+          <p class="hint">Jo likhoge, wahi card par dikhega. Sample bhara hai — apna naam likh kar badal do.</p>
+          <div class="grid2">
+            <label class="f"><span>Function</span>
+              <select id="fFunc">
+                <option value="शुभ विवाह">शुभ विवाह (Shaadi)</option>
+                <option value="सगाई">सगाई (Engagement)</option>
+                <option value="हल्दी">हल्दी (Haldi)</option>
+                <option value="मेहंदी">मेहंदी (Mehndi)</option>
+                <option value="स्वागत समारोह">Reception (स्वागत समारोह)</option>
+              </select>
+            </label>
+            <label class="f"><span>Card ki bhasha</span>
+              <select id="fLang">
+                <option value="hi">Hindi + English mix</option>
+                <option value="en">Sirf English</option>
+              </select>
+            </label>
+            <label class="f"><span>Dulhan ka naam 👰</span>
+              <input type="text" id="fBride" value="Priya Sharma" maxlength="40" autocomplete="off" />
+            </label>
+            <label class="f"><span>Dulha ka naam 🤵</span>
+              <input type="text" id="fGroom" value="Rahul Kumar" maxlength="40" autocomplete="off" />
+            </label>
+            <label class="f"><span>Date 📅</span>
+              <input type="date" id="fDate" value="2027-02-14" />
+            </label>
+            <label class="f"><span>Time ⏰</span>
+              <input type="time" id="fTime" value="19:00" />
+            </label>
+          </div>
+          <label class="f"><span>Venue ka naam <small>(jahan shaadi hai)</small></span>
+            <input type="text" id="fVenue" value="Shree Ganesh Marriage Palace" maxlength="60" autocomplete="off" />
+          </label>
+          <label class="f"><span>Pura address</span>
+            <input type="text" id="fAddr" value="Main Road, Hoshiarpur, Punjab" maxlength="90" autocomplete="off" />
+          </label>
+          <div class="grid2">
+            <label class="f"><span>Parivaar ka naam <small>(optional)</small></span>
+              <input type="text" id="fFamily" value="Sharma Parivaar" maxlength="50" autocomplete="off" />
+            </label>
+            <label class="f"><span>Google Map link <small>(optional)</small></span>
+              <input type="text" id="fMap" placeholder="Maps ka link paste karo" autocomplete="off" />
+            </label>
+          </div>
+          <label class="f" style="margin-bottom:0"><span>Ek pyara sa message <small>(optional)</small></span>
+            <input type="text" id="fMsg" value="Aapki upasthiti hi hamare liye sabse bada aashirwad hai 🙏" maxlength="110" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="panel" id="sendPanel">
+          <h3>📲 Step 3 — WhatsApp par bhejo</h3>
+          <p class="hint">Jin-jin ko card bhejna hai, unke WhatsApp number yahan ek saath daal do — har line mein ek number, ya comma laga kar. Delhi wala, Mumbai wala, gaon wala — sab ek jagah.</p>
+          <label class="f"><span>WhatsApp numbers</span>
+            <textarea id="fNums" placeholder="9876543210&#10;9812345678, 9988776655&#10;+91 91234 56789" autocomplete="off"></textarea>
+          </label>
+          <div class="nums" id="numList" aria-live="polite"></div>
+          <div class="progress" id="prog"><i id="progBar"></i></div>
+          <p class="status" id="sendStatus"></p>
+          <div class="actions">
+            <button class="btn btn-wa" id="btnSendAll" type="button">💬 WhatsApp Par Bhejo</button>
+            <button class="btn btn-plain" id="btnShare" type="button">📤 Card + Message Share Karo</button>
+          </div>
+          <div class="note"><b>Ek chhoti si baat:</b> WhatsApp ek saath sabko auto-send nahi karne deta, isliye har number ke liye WhatsApp khulega — bas <b>Send</b> dabana hai, phir yahan wapas aakar button dabao, agla number khul jayega. Card ki photo bhejni ho to pehle <b>Card Download</b> karo, ya upar wala <b>Share</b> button use karo — usme photo + message dono jate hain.</div>
+          <h3 style="margin-top:24px">Message preview</h3>
+          <p class="hint">Yahi message WhatsApp par jayega:</p>
+          <div class="msgbox" id="msgPreview"></div>
+          <div class="actions">
+            <button class="btn btn-plain" id="btnCopy" type="button">📋 Message Copy Karo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky">
+        <div class="card-stage" id="previewStage"></div>
+        <p class="preview-cap" id="previewCap"></p>
+        <div class="actions">
+          <button class="btn btn-maroon" id="btnDownload" type="button">⬇️ Card Download Karo (Photo)</button>
+          <a class="btn btn-plain" href="#sendPanel" style="text-decoration:none">📲 WhatsApp Par Bhejne Jao</a>
+        </div>
+        <div class="note">Download ki hui photo <b>Instagram story, status aur WhatsApp</b> — har jagah chalegi. Size 1080×1350 hai, bilkul saaf dikhegi.</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Fayde">
+    <h2>Paper card se behtar kyun?</h2>
+    <p class="sub">Rishtedaar chahe paas ho ya dusre sheher mein — card turant, bina kharche, seedha unke phone par.</p>
+    <div class="why">
+      <div><div class="ico">💸</div><h3>Kharcha zero</h3><p>Printing, lifafe aur courier ka kharcha bacha. Card bilkul free mein banta hai, kitno ko bhi bhejo.</p></div>
+      <div><div class="ico">⚡</div><h3>Turant pahunchta hai</h3><p>Delhi, Mumbai ya videsh — jahan bhi rishtedaar ho, card seconds mein unke WhatsApp par.</p></div>
+      <div><div class="ico">🗺️</div><h3>Raasta bhi saath mein</h3><p>Google Map ka link message mein jud jata hai, to mehmaan ko venue dhundhne mein dikkat nahi hoti.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="script">Priya weds Rahul</div>
+    <p style="margin:6px 0 0">Shaadi Card Maker — pyaar bhara nimantran, bina paper ke. 💌</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------------- 24 Designs ---------------- */
+var THEMES = [
+ {name:"Royal Maroon", bg1:"#7d1233", bg2:"#4a081c", accent:"#e8c268", ink:"#fdf3df", sub:"#eccfa5", pat:"pat-arch"},
+ {name:"Shahi Gold", bg1:"#f7e3b0", bg2:"#e9c46a", accent:"#8a5a10", ink:"#4a2c05", sub:"#7a5518", pat:"pat-dots"},
+ {name:"Haldi Yellow", bg1:"#ffd93d", bg2:"#f5a623", accent:"#b3540a", ink:"#5c2e04", sub:"#8a4d10", pat:"pat-bloom"},
+ {name:"Mehndi Green", bg1:"#1e6b4a", bg2:"#0d3d2a", accent:"#f2d38a", ink:"#f4fbe9", sub:"#cde6c0", pat:"pat-arch"},
+ {name:"Gulabi Pink", bg1:"#f9c5d5", bg2:"#f28bb4", accent:"#a4133c", ink:"#590d22", sub:"#8a2a4a", pat:"pat-bloom"},
+ {name:"Rani Magenta", bg1:"#b5179e", bg2:"#7209b7", accent:"#ffd6ff", ink:"#fff0fa", sub:"#f3c6ee", pat:"pat-dots"},
+ {name:"Neela Sapphire", bg1:"#1d3557", bg2:"#0b1d33", accent:"#e8c268", ink:"#eef4ff", sub:"#b9cdea", pat:"pat-arch"},
+ {name:"Kesariya", bg1:"#f4842c", bg2:"#c1440e", accent:"#fff3d6", ink:"#fff8ec", sub:"#ffe3c2", pat:"pat-stripes"},
+ {name:"Ivory Classic", bg1:"#fffaf0", bg2:"#f3e5cf", accent:"#b07d2b", ink:"#5b3a1e", sub:"#8a6a45", pat:"pat-none"},
+ {name:"Emerald", bg1:"#0f766e", bg2:"#083f3a", accent:"#f2d38a", ink:"#ecfdf5", sub:"#b7e4d8", pat:"pat-dots"},
+ {name:"Lavender", bg1:"#e3d7ff", bg2:"#b79ced", accent:"#5e35b1", ink:"#311b5e", sub:"#5b4390", pat:"pat-bloom"},
+ {name:"Peach Blush", bg1:"#ffe5d4", bg2:"#ffb59e", accent:"#b23a48", ink:"#5e2129", sub:"#8a4a42", pat:"pat-bloom"},
+ {name:"Burgundy Wine", bg1:"#5e1224", bg2:"#38060f", accent:"#e8b4b8", ink:"#fdeef0", sub:"#e3b7bd", pat:"pat-arch"},
+ {name:"Coral Sunset", bg1:"#ff8c69", bg2:"#e8503a", accent:"#fff3d6", ink:"#fff8ec", sub:"#ffe0d1", pat:"pat-stripes"},
+ {name:"Plum Royal", bg1:"#4a1942", bg2:"#2b0d27", accent:"#e8c268", ink:"#fbeef7", sub:"#dcb6d4", pat:"pat-dots"},
+ {name:"Sky Blue", bg1:"#cfe8ff", bg2:"#8ec5fc", accent:"#1d4e89", ink:"#123a63", sub:"#3d6390", pat:"pat-bloom"},
+ {name:"Mint Fresh", bg1:"#d8f3dc", bg2:"#95d5b2", accent:"#1b6b4a", ink:"#123f2c", sub:"#3d7057", pat:"pat-dots"},
+ {name:"Rose Gold", bg1:"#f7d9d4", bg2:"#e8a798", accent:"#8c4a3c", ink:"#4f2620", sub:"#7d4a40", pat:"pat-arch"},
+ {name:"Charcoal Gold", bg1:"#33302e", bg2:"#141210", accent:"#e8c268", ink:"#f7efdd", sub:"#cfc3a8", pat:"pat-stripes"},
+ {name:"Sandalwood", bg1:"#e8cfa8", bg2:"#c69a63", accent:"#6d3b12", ink:"#40240c", sub:"#6d4a26", pat:"pat-arch"},
+ {name:"Indigo Night", bg1:"#2b2d7b", bg2:"#15163f", accent:"#f2d38a", ink:"#eef0ff", sub:"#bcc0ee", pat:"pat-dots"},
+ {name:"Olive Mehfil", bg1:"#6b7f3e", bg2:"#42511f", accent:"#f7e8b0", ink:"#fbf7e3", sub:"#dde3ba", pat:"pat-bloom"},
+ {name:"Crimson Red", bg1:"#c1121f", bg2:"#780000", accent:"#ffd60a", ink:"#fff5e6", sub:"#f5c6b8", pat:"pat-arch"},
+ {name:"Teal Mor", bg1:"#0e7c86", bg2:"#074a52", accent:"#ffe8a3", ink:"#ecfeff", sub:"#b5e3e8", pat:"pat-dots"}
+];
+var state = { theme: 0, numbers: [], sent: {} };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function hasHindi(s){ return /[\u0900-\u097F]/.test(s||""); }
+
+var FUNC_EN = {"शुभ विवाह":"The Wedding","सगाई":"The Engagement","हल्दी":"Haldi Ceremony","मेहंदी":"Mehndi Ceremony","स्वागत समारोह":"The Reception"};
+var DAYS_HI = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+var MONTHS_HI = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+
+function details(){
+  return {
+    func: $("fFunc").value, lang: $("fLang").value,
+    bride: $("fBride").value.trim() || "Dulhan",
+    groom: $("fGroom").value.trim() || "Dulha",
+    date: $("fDate").value, time: $("fTime").value,
+    venue: $("fVenue").value.trim(), addr: $("fAddr").value.trim(),
+    family: $("fFamily").value.trim(), map: $("fMap").value.trim(),
+    msg: $("fMsg").value.trim()
+  };
+}
+function dateObj(d){
+  if(!d.date) return null;
+  var p = d.date.split("-"); return new Date(+p[0], +p[1]-1, +p[2]);
+}
+function fmtDate(d, lang){
+  var dt = dateObj(d); if(!dt) return "";
+  if(lang === "en"){
+    return dt.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  }
+  return DAYS_HI[dt.getDay()] + ", " + dt.getDate() + " " + MONTHS_HI[dt.getMonth()] + " " + dt.getFullYear();
+}
+function fmtTime(d, lang){
+  if(!d.time) return "";
+  var p = d.time.split(":"), h = +p[0], m = p[1];
+  var ap = h >= 12 ? "PM" : "AM"; var h12 = h % 12 || 12;
+  var when = lang === "en" ? "" : (h < 12 ? "सुबह " : h < 17 ? "दोपहर " : "शाम ");
+  return when + h12 + ":" + m + " " + ap + (lang === "en" ? " onwards" : " बजे से");
+}
+
+var CORNER = '<svg class="corner %CLS%" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44 V18 Q4 4 18 4 H44" stroke="currentColor" stroke-width="1.6"/><path d="M10 44 V20 Q10 10 20 10 H44" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="15" cy="15" r="3.2" fill="currentColor"/><circle cx="26" cy="8" r="1.8" fill="currentColor"/><circle cx="8" cy="26" r="1.8" fill="currentColor"/></svg>';
+var DIYA = '<svg class="diya" viewBox="0 0 64 34" fill="none" aria-hidden="true"><path d="M32 3 C36 9 36 13 32 17 C28 13 28 9 32 3Z" fill="currentColor"/><path d="M6 20 Q32 30 58 20 Q54 32 32 32 Q10 32 6 20Z" fill="currentColor" opacity=".85"/></svg>';
+
+function cardHTML(d, t){
+  var hindi = d.lang !== "en";
+  var nameCls = (hasHindi(d.bride) || hasHindi(d.groom)) ? "names hindi" : "names";
+  return '<div class="wcard" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+';--c-sub:'+t.sub+'">'
+    + '<div class="pat '+t.pat+'"></div><div class="frame"></div>'
+    + CORNER.replace("%CLS%","c-tl") + CORNER.replace("%CLS%","c-tr")
+    + CORNER.replace("%CLS%","c-bl") + CORNER.replace("%CLS%","c-br")
+    + '<div class="in">'
+    +   '<p class="ganesh">' + (hindi ? "॥ श्री गणेशाय नमः ॥" : "With the blessings of Lord Ganesha") + '</p>'
+    +   DIYA
+    +   '<p class="func">' + esc(hindi ? d.func : (FUNC_EN[d.func] || d.func)) + '</p>'
+    +   '<p class="invite">' + (hindi ? "हमारे परिवार की ओर से आपको सादर निमंत्रण है" : "Together with their families, you are cordially invited") + '</p>'
+    +   '<p class="'+nameCls+'">' + esc(d.bride) + '</p>'
+    +   '<p class="sang">' + (hindi ? "संग" : "weds") + '</p>'
+    +   '<p class="'+nameCls+'">' + esc(d.groom) + '</p>'
+    +   (d.date ? '<p class="date">' + esc(fmtDate(d, d.lang)) + '</p>' : '')
+    +   (d.time ? '<p class="time">' + esc(fmtTime(d, d.lang)) + '</p>' : '')
+    +   (d.venue ? '<p class="venue">' + esc(d.venue) + '</p>' : '')
+    +   (d.addr ? '<p class="addr">' + esc(d.addr) + '</p>' : '')
+    +   (d.family ? '<p class="family">— ' + esc(d.family) + ' —</p>' : '')
+    + '</div></div>';
+}
+
+function messageText(d){
+  var hindi = d.lang !== "en";
+  var L = [];
+  L.push(hindi ? "॥ श्री गणेशाय नमः ॥ 🙏" : "With the blessings of Lord Ganesha 🙏");
+  L.push("");
+  L.push("💌 *" + (hindi ? d.func + " का निमंत्रण" : "Invitation: " + (FUNC_EN[d.func]||d.func)) + "* 💌");
+  L.push("");
+  L.push(hindi ? "आपको यह जानकर खुशी होगी कि" : "We are delighted to invite you to the wedding of");
+  L.push("👰 *" + d.bride + "*");
+  L.push(hindi ? "संग" : "weds");
+  L.push("🤵 *" + d.groom + "*");
+  L.push("");
+  if(d.date) L.push("📅 " + fmtDate(d, d.lang));
+  if(d.time) L.push("⏰ " + fmtTime(d, d.lang));
+  if(d.venue) L.push("📍 " + d.venue + (d.addr ? ", " + d.addr : ""));
+  else if(d.addr) L.push("📍 " + d.addr);
+  if(d.map) L.push("🗺️ Raasta (Map): " + d.map);
+  L.push("");
+  if(d.msg) L.push(d.msg);
+  L.push(hindi ? "कृपया पधारकर हमें आशीर्वाद दें। 🙏" : "Your presence will be our biggest blessing. 🙏");
+  if(d.family) L.push("— " + d.family);
+  return L.join("\n");
+}
+
+/* ---------------- Render ---------------- */
+function render(){
+  var d = details(), t = THEMES[state.theme];
+  $("previewStage").innerHTML = cardHTML(d, t);
+  $("previewCap").textContent = "Design: " + t.name + "  •  " + d.bride + " ♥ " + d.groom;
+  $("msgPreview").textContent = messageText(d);
+  var grid = $("designGrid").children;
+  for(var i=0;i<grid.length;i++) grid[i].setAttribute("aria-pressed", i===state.theme ? "true" : "false");
+  updateSendBtn();
+}
+function buildDesigns(){
+  var d = details();
+  $("designGrid").innerHTML = THEMES.map(function(t,i){
+    return '<button type="button" class="design" data-i="'+i+'" aria-pressed="false" aria-label="'+esc(t.name)+' design chuno">'
+      + '<span class="thumb" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+'">'
+      + '<span class="t-func">शुभ विवाह</span>'
+      + '<span class="t-names">'+esc(firstName(d.bride))+'</span>'
+      + '<span class="t-heart">♥</span>'
+      + '<span class="t-names">'+esc(firstName(d.groom))+'</span>'
+      + '</span><span class="t-name">'+esc(t.name)+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("designGrid").children, function(btn){
+    btn.addEventListener("click", function(){
+      state.theme = +btn.getAttribute("data-i");
+      render();
+      toast(THEMES[state.theme].name + " design lag gaya ✨");
+    });
+  });
+}
+function firstName(n){ return (n||"").split(/\s+/)[0] || n; }
+
+/* Hero sample card + petals */
+(function(){
+  var sample = {func:"शुभ विवाह",lang:"hi",bride:"Priya",groom:"Rahul",date:"2027-02-14",time:"19:00",
+    venue:"Shree Ganesh Marriage Palace",addr:"Hoshiarpur, Punjab",family:"Sharma Parivaar",map:"",msg:""};
+  var idx = 0;
+  function show(){ $("heroStage").innerHTML = cardHTML(sample, THEMES[idx]); }
+  show();
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    setInterval(function(){ idx = (idx + 3) % THEMES.length; show(); }, 3400);
+    var hero = $("hero");
+    for(var i=0;i<14;i++){
+      var p = document.createElement("span"); p.className = "petal";
+      p.style.left = (Math.random()*98) + "%";
+      p.style.animationDuration = (7 + Math.random()*7) + "s";
+      p.style.animationDelay = (-Math.random()*9) + "s";
+      p.style.width = (9 + Math.random()*8) + "px";
+      hero.appendChild(p);
+    }
+  }
+})();
+
+/* ---------------- Numbers ---------------- */
+function parseNumbers(){
+  var raw = $("fNums").value.split(/[\n,;]+/);
+  var seen = {}, out = [];
+  raw.forEach(function(part){
+    var digits = part.replace(/\D/g,"");
+    if(digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
+    if(digits.length === 11 && digits.charAt(0) === "0") digits = digits.slice(1);
+    if(digits.length === 10 && /^[6-9]/.test(digits) && !seen[digits]){
+      seen[digits] = 1; out.push(digits);
+    }
+  });
+  state.numbers = out;
+  renderNumbers();
+}
+function renderNumbers(){
+  var box = $("numList");
+  box.innerHTML = state.numbers.map(function(n){
+    var sent = state.sent[n];
+    return '<span class="num'+(sent?" sent":"")+'">' + (sent ? '<span class="tick">✓ Bhej diya</span>' : '') + "+91 " + n
+      + '<button type="button" data-del="'+n+'" aria-label="'+n+' hatao">×</button></span>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-del]"), function(b){
+    b.addEventListener("click", function(){
+      var n = b.getAttribute("data-del");
+      state.numbers = state.numbers.filter(function(x){ return x !== n; });
+      delete state.sent[n];
+      $("fNums").value = state.numbers.join("\n");
+      renderNumbers();
+    });
+  });
+  var total = state.numbers.length;
+  var done = state.numbers.filter(function(n){ return state.sent[n]; }).length;
+  $("prog").style.display = total ? "block" : "none";
+  $("progBar").style.width = total ? Math.round(done/total*100) + "%" : "0";
+  $("sendStatus").textContent = total
+    ? (done === total ? "🎉 Sab " + total + " logo ko bhej diya! Badhai ho!" : done + " / " + total + " logo ko bhej diya")
+    : "";
+  updateSendBtn();
+}
+function nextUnsent(){
+  for(var i=0;i<state.numbers.length;i++) if(!state.sent[state.numbers[i]]) return state.numbers[i];
+  return null;
+}
+function updateSendBtn(){
+  var btn = $("btnSendAll"), total = state.numbers.length;
+  var done = state.numbers.filter(function(n){ return state.sent[n]; }).length;
+  if(!total) btn.textContent = "💬 WhatsApp Par Bhejo";
+  else if(done === total) btn.textContent = "🎉 Sabko Bhej Diya — Dobara Bhejo?";
+  else if(done === 0) btn.textContent = "💬 WhatsApp Par Bhejo (" + total + " log)";
+  else btn.textContent = "💬 Agle Ko Bhejo (" + (done+1) + " / " + total + ")";
+}
+$("btnSendAll").addEventListener("click", function(){
+  parseNumbers();
+  if(!state.numbers.length){
+    toast("Pehle upar WhatsApp number daalo 📱");
+    $("fNums").focus(); return;
+  }
+  var n = nextUnsent();
+  if(!n){ state.sent = {}; renderNumbers(); n = nextUnsent(); }
+  var url = "https://wa.me/91" + n + "?text=" + encodeURIComponent(messageText(details()));
+  window.open(url, "_blank");
+  state.sent[n] = 1;
+  renderNumbers();
+  var left = state.numbers.filter(function(x){ return !state.sent[x]; }).length;
+  toast(left ? "WhatsApp mein Send dabao, phir wapas aakar agla bhejo (" + left + " bache)" : "Aakhri wala khul gaya — Send dabao 🎉");
+});
+
+/* ---------------- Card photo (canvas) ---------------- */
+function drawCardCanvas(){
+  var d = details(), t = THEMES[state.theme], hindi = d.lang !== "en";
+  var W = 1080, H = 1350;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var x = cv.getContext("2d");
+  var g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,t.bg1); g.addColorStop(1,t.bg2);
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+  /* pattern */
+  x.save(); x.globalAlpha = .16; x.fillStyle = t.accent; x.strokeStyle = t.accent;
+  if(t.pat === "pat-dots"){
+    for(var py=40;py<H;py+=70) for(var px=40;px<W;px+=70){ x.beginPath(); x.arc(px,py,5,0,7); x.fill(); }
+  } else if(t.pat === "pat-stripes"){
+    x.lineWidth = 2;
+    for(var s=-H;s<W;s+=48){ x.beginPath(); x.moveTo(s,0); x.lineTo(s+H,H); x.stroke(); }
+  } else if(t.pat === "pat-arch"){
+    x.lineWidth = 3;
+    for(var ay=0;ay<H;ay+=140) for(var ax=0;ax<W;ax+=200){
+      x.beginPath(); x.arc(ax+100,ay,92,0,Math.PI); x.stroke();
+    }
+  } else if(t.pat === "pat-bloom"){
+    [[190,160,90],[890,1190,100],[950,190,50],[110,1160,55]].forEach(function(c){
+      var rg = x.createRadialGradient(c[0],c[1],0,c[0],c[1],c[2]*2.2);
+      rg.addColorStop(0,t.accent); rg.addColorStop(1,"rgba(0,0,0,0)");
+      x.fillStyle = rg; x.beginPath(); x.arc(c[0],c[1],c[2]*2.2,0,7); x.fill();
+    });
+  }
+  x.restore();
+  /* frames */
+  x.strokeStyle = t.accent; x.lineWidth = 4; x.strokeRect(42,42,W-84,H-84);
+  x.globalAlpha = .65; x.lineWidth = 2; x.strokeRect(60,60,W-120,H-120); x.globalAlpha = 1;
+  /* corners */
+  [[42,42,1,1],[W-42,42,-1,1],[42,H-42,1,-1],[W-42,H-42,-1,-1]].forEach(function(c){
+    x.save(); x.translate(c[0],c[1]); x.scale(c[2],c[3]); x.fillStyle = t.accent;
+    x.beginPath(); x.arc(34,34,9,0,7); x.fill();
+    x.beginPath(); x.arc(66,16,5,0,7); x.fill();
+    x.beginPath(); x.arc(16,66,5,0,7); x.fill(); x.restore();
+  });
+  x.textAlign = "center";
+  var cx = W/2, y = 215;
+  function line(txt, font, color, dy){
+    x.font = font; x.fillStyle = color; x.fillText(txt, cx, y, W-220); y += dy;
+  }
+  line(hindi ? "॥ श्री गणेशाय नमः ॥" : "With the blessings of Lord Ganesha",
+       "46px 'Tiro Devanagari Hindi', serif", t.accent, 62);
+  /* diya */
+  x.save(); x.translate(cx, y); x.fillStyle = t.accent;
+  x.beginPath(); x.moveTo(0,-34); x.quadraticCurveTo(14,-12,0,4); x.quadraticCurveTo(-14,-12,0,-34); x.fill();
+  x.beginPath(); x.moveTo(-58,16); x.quadraticCurveTo(0,38,58,16); x.quadraticCurveTo(46,44,0,44); x.quadraticCurveTo(-46,44,-58,16); x.fill();
+  x.restore(); y += 92;
+  line(hindi ? d.func : (FUNC_EN[d.func]||d.func), "76px 'Tiro Devanagari Hindi', serif", t.ink, 64);
+  line(hindi ? "हमारे परिवार की ओर से आपको सादर निमंत्रण है" : "Together with their families, you are cordially invited",
+       "38px Mukta, sans-serif", t.sub, 108);
+  var nameFont = (hasHindi(d.bride)||hasHindi(d.groom))
+    ? "84px 'Tiro Devanagari Hindi', serif" : "118px 'Great Vibes', cursive";
+  line(d.bride, nameFont, t.ink, 92);
+  line(hindi ? "— संग —" : "— weds —", "48px 'Tiro Devanagari Hindi', serif", t.accent, 104);
+  line(d.groom, nameFont, t.ink, 96);
+  if(d.date) line(fmtDate(d, d.lang), "52px Marcellus, serif", t.ink, 58);
+  if(d.time) line(fmtTime(d, d.lang), "42px Mukta, sans-serif", t.sub, 84);
+  if(d.venue) line(d.venue, "bold 48px Mukta, sans-serif", t.ink, 56);
+  if(d.addr) line(d.addr, "40px Mukta, sans-serif", t.sub, 78);
+  if(d.family) line("— " + d.family + " —", "44px 'Tiro Devanagari Hindi', serif", t.accent, 0);
+  return cv;
+}
+function cardBlob(cb){
+  var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(function(){ drawCardCanvas().toBlob(cb, "image/png"); });
+}
+$("btnDownload").addEventListener("click", function(){
+  var d = details();
+  cardBlob(function(blob){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "shaadi-card-" + firstName(d.bride) + "-" + firstName(d.groom) + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    toast("Card download ho gaya ⬇️ Ab WhatsApp / Instagram par lagao");
+  });
+});
+$("btnShare").addEventListener("click", function(){
+  var d = details(), text = messageText(d);
+  cardBlob(function(blob){
+    var file = new File([blob], "shaadi-card.png", {type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], text:text, title:"Shaadi ka Nimantran 💌"})
+        .catch(function(){});
+    } else if(navigator.share){
+      navigator.share({text:text, title:"Shaadi ka Nimantran 💌"}).catch(function(){});
+      toast("Photo ke liye Card Download wala button use karo ⬇️");
+    } else {
+      copyText(text);
+      toast("Message copy ho gaya 📋 Card photo download karke saath bhej do");
+    }
+  });
+});
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove();
+  return Promise.resolve();
+}
+$("btnCopy").addEventListener("click", function(){
+  copyText(messageText(details())).then(function(){ toast("Message copy ho gaya 📋 Jahan chaaho paste karo"); });
+});
+
+/* ---------------- Toast + wiring ---------------- */
+var toastTimer;
+function toast(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3400);
+}
+["fFunc","fLang","fBride","fGroom","fDate","fTime","fVenue","fAddr","fFamily","fMap","fMsg"]
+.forEach(function(id){
+  $(id).addEventListener("input", function(){
+    render();
+    if(id === "fBride" || id === "fGroom") buildDesigns(), render();
+  });
+});
+$("fNums").addEventListener("input", parseNumbers);
+
+buildDesigns();
+render();
+</script>
+</body>
+</html>
