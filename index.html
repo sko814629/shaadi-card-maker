@@ -420,6 +420,24 @@
     border:1.5px solid #e8c268;border-radius:14px;padding:11px 14px;margin:14px auto 0;max-width:430px}
   @media (prefers-color-scheme:dark){.premium-note{color:var(--gold2)}}
   .premium-note.show{display:block}
+
+  /* ===== UPI payment ===== */
+  .btn-upi{background:linear-gradient(135deg,#5b2ee5,#8b3dff);color:#fff;justify-content:center}
+  .plan .btn + .btn{margin-top:10px}
+  .upi-qr{margin:14px auto 4px;text-align:center}
+  .upi-qr img{width:168px;height:168px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px}
+  .upi-qr figcaption{color:var(--muted);font-size:.88rem;font-weight:700;margin-top:6px}
+  .upi-id{font-weight:800;word-break:break-all}
+  .pay-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,4,12,.68)}
+  .pay-modal.show{display:flex}
+  .pay-box{background:var(--surface);color:var(--ink);border:2px solid var(--gold);border-radius:22px;max-width:420px;width:100%;padding:24px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);max-height:92vh;overflow:auto}
+  .pay-box h3{margin:0 0 4px;font-size:1.3rem}
+  .pay-amount{font-family:"Marcellus",serif;font-size:2.2rem;color:var(--maroon2);margin:4px 0}
+  @media (prefers-color-scheme:dark){.pay-amount{color:var(--gold2)}}
+  .pay-box .upi-qr img{width:220px;height:220px}
+  .pay-box .btn{width:100%;justify-content:center;margin-top:10px}
+  .pay-close{margin-top:14px;background:none;border:0;color:var(--muted);font-weight:800;cursor:pointer;padding:8px}
+  .pay-note{color:var(--muted);font-size:.94rem;margin:10px 0 0}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Shaadi Card Maker — Free Shaadi Card Online Banaye","url":"https://shaadi-card-maker.sk0814629.workers.dev/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en"],"description":"Free digital wedding invitation maker India ke liye. 24 designs, naam-date-venue bharo, WhatsApp par card bhejo.","offers":[{"@type":"Offer","name":"Free Card","price":"0","priceCurrency":"INR"},{"@type":"Offer","name":"Premium Photo Card","price":"99","priceCurrency":"INR"},{"@type":"Offer","name":"Video Invitation","price":"199","priceCurrency":"INR"},{"@type":"Offer","name":"Full Set","price":"299","priceCurrency":"INR"}]}
@@ -477,7 +495,7 @@
           <p class="hint">Har design ka rang aur style alag hai. Tap karte hi card badal jayega.</p>
           <div class="designs" id="designGrid" role="group" aria-label="Free card designs"></div>
           <h4 class="premium-head">💎 Premium Luxury Designs <span class="price-chip">₹99 / card</span></h4>
-          <p class="hint">Mehnge wale royal designs — preview bilkul free dekho, apna naam-photo laga kar check karo. Pasand aaye to download ki jagah WhatsApp par order karo, HD card ₹99 mein mil jayega.</p>
+          <p class="hint">Mehnge wale royal designs — preview bilkul free dekho, apna naam-photo laga kar check karo. Pasand aaye to UPI se ₹99 pay karo ya WhatsApp par order karo, HD card mil jayega.</p>
           <div class="designs" id="premiumGrid" role="group" aria-label="Premium luxury card designs"></div>
         </div>
 
@@ -572,7 +590,7 @@
       <div class="sticky">
         <div class="card-stage" id="previewStage"></div>
         <p class="preview-cap" id="previewCap"></p>
-        <p class="premium-note" id="premiumNote">💎 Ye <b>Premium design</b> hai — preview free hai. HD card ke liye neeche wale button se WhatsApp par ₹99 mein order karo.</p>
+        <p class="premium-note" id="premiumNote">💎 Ye <b>Premium design</b> hai — preview free hai. HD card ke liye neeche wale button se UPI par ₹99 pay karo, ya WhatsApp par order karo.</p>
         <p class="countdown" id="countdown"></p>
         <h3 style="text-align:center;margin:20px 0 0">⬇️ Step 3 — Download / Share karo</h3>
         <div class="actions">
@@ -597,7 +615,7 @@
 
   <section id="premium" aria-label="Premium plans">
     <h2>Premium Card — aur bhi khaas 💎</h2>
-    <p class="sub">Free card hamesha free rahega. Kuch aur khaas chahiye to premium order karo — WhatsApp par order, UPI se payment, card 10 minute mein ready.</p>
+    <p class="sub">Free card hamesha free rahega. Kuch aur khaas chahiye to premium order karo — UPI app / QR se payment ya WhatsApp par order, card 10 minute mein ready.</p>
     <div class="plans">
       <div class="plan">
         <div class="ico">💌</div>
@@ -622,6 +640,8 @@
           <li>Haldi, Mehndi ya Shaadi — koi ek function</li>
           <li>HD photo, WhatsApp ready</li>
         </ul>
+        <a class="btn btn-upi upi-btn" href="upi://pay?pa=7837514213@apl&pn=Sunil%20Kumar&am=99&cu=INR&tn=Premium%20Photo%20Card">💳 UPI Se Pay Karo — ₹99</a>
+        <figure class="upi-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=upi%3A%2F%2Fpay%3Fpa%3D7837514213%40apl%26pn%3DSunil%2520Kumar%26am%3D99%26cu%3DINR%26tn%3DPremium%2520Photo%2520Card" alt="UPI QR code ₹99 payment ke liye" width="168" height="168" loading="lazy" /><figcaption>QR scan karke ₹99 pay karo<br /><span class="upi-id">7837514213@apl</span></figcaption></figure>
         <button class="btn btn-wa order-btn" type="button" data-plan="Premium Photo Card (₹99)">💬 WhatsApp Par Order Karo</button>
       </div>
       <div class="plan">
@@ -634,6 +654,8 @@
           <li>WhatsApp status / reel size</li>
           <li>Dekhne mein film jaisa</li>
         </ul>
+        <a class="btn btn-upi upi-btn" href="upi://pay?pa=7837514213@apl&pn=Sunil%20Kumar&am=199&cu=INR&tn=Video%20Invitation">💳 UPI Se Pay Karo — ₹199</a>
+        <figure class="upi-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=upi%3A%2F%2Fpay%3Fpa%3D7837514213%40apl%26pn%3DSunil%2520Kumar%26am%3D199%26cu%3DINR%26tn%3DVideo%2520Invitation" alt="UPI QR code ₹199 payment ke liye" width="168" height="168" loading="lazy" /><figcaption>QR scan karke ₹199 pay karo<br /><span class="upi-id">7837514213@apl</span></figcaption></figure>
         <button class="btn btn-wa order-btn" type="button" data-plan="Video Invitation (₹199)">💬 WhatsApp Par Order Karo</button>
       </div>
       <div class="plan">
@@ -646,10 +668,12 @@
           <li>Photo wala premium design</li>
           <li>Ek video invitation free</li>
         </ul>
+        <a class="btn btn-upi upi-btn" href="upi://pay?pa=7837514213@apl&pn=Sunil%20Kumar&am=299&cu=INR&tn=Full%20Set%20Shaadi%20Card">💳 UPI Se Pay Karo — ₹299</a>
+        <figure class="upi-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=upi%3A%2F%2Fpay%3Fpa%3D7837514213%40apl%26pn%3DSunil%2520Kumar%26am%3D299%26cu%3DINR%26tn%3DFull%2520Set%2520Shaadi%2520Card" alt="UPI QR code ₹299 payment ke liye" width="168" height="168" loading="lazy" /><figcaption>QR scan karke ₹299 pay karo<br /><span class="upi-id">7837514213@apl</span></figcaption></figure>
         <button class="btn btn-wa order-btn" type="button" data-plan="Full Set Haldi-Mehndi-Shaadi-Reception (₹299)">💬 WhatsApp Par Order Karo</button>
       </div>
     </div>
-    <div class="note"><b>Order kaise hoga?</b> Button dabao, WhatsApp khulega, bas apna naam aur function ki date bhej do. Payment UPI se, card 10 minute mein WhatsApp par mil jayega. Pasand na aaye to design badal denge.</div>
+    <div class="note"><b>Order kaise hoga?</b> UPI button dabao — PhonePe / GPay / Paytm app amount ke saath khulega, ya QR scan karke pay karo (UPI ID: <span class="upi-id">7837514213@apl</span>). Payment ke baad WhatsApp par screenshot, apna naam aur function ki date bhej do, card 10 minute mein WhatsApp par mil jayega. Chaaho to seedha WhatsApp par bhi order kar sakte ho.</div>
   </section>
 
   <section id="faq" aria-label="Aksar poochhe jaane wale sawaal">
@@ -658,7 +682,7 @@
     <div class="faq">
       <details><summary>Shaadi card online free me kaise banaye?</summary><p>Design chuno, dulha-dulhan ka naam, date, time aur venue bharo, phir card photo download karo ya WhatsApp par bhej do. 24 designs bilkul free hain.</p></details>
       <details><summary>Kya digital wedding invitation WhatsApp par bhej sakte hain?</summary><p>Haan, sabke WhatsApp number ek saath daalo aur ek-ek karke card aur message WhatsApp par bhej do. Google Map ka link bhi message me jud jata hai.</p></details>
-      <details><summary>Premium shaadi card ki keemat kitni hai?</summary><p>Premium photo card ₹99, video invitation ₹199 aur Haldi-Mehndi-Shaadi-Reception full set ₹299 ka hai. Order WhatsApp par hota hai, payment UPI se.</p></details>
+      <details><summary>Premium shaadi card ki keemat kitni hai?</summary><p>Premium photo card ₹99, video invitation ₹199 aur Haldi-Mehndi-Shaadi-Reception full set ₹299 ka hai. UPI app ya QR scan karke payment karo, phir WhatsApp par screenshot bhej do. Seedha WhatsApp order bhi kar sakte ho.</p></details>
       <details><summary>Kya card me photo laga sakte hain?</summary><p>Haan, apni photo upload karke card par preview dekh sakte hain aur photo wala card download bhi kar sakte hain. Photo aapke phone par hi rehti hai.</p></details>
     </div>
   </section>
@@ -675,6 +699,20 @@
     <p class="kw"><b>Free Shaadi Card Online Banaye</b> — India ka digital wedding card maker. Shaadi, sagai, haldi, mehndi aur reception ke liye 24 khoobsurat Hindi wedding invitation designs bilkul free. Naam, date, venue aur Google Map link bharo, photo download karo aur WhatsApp par digital shaadi nimantran bhejo. Premium photo card ₹99, video invitation ₹199 aur full set ₹299 mein bhi uplabdh hai.</p>
   </div>
 </footer>
+
+
+<div class="pay-modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="pay-box">
+    <h3 id="payTitle">💎 Premium Design Order</h3>
+    <div class="pay-amount" id="payAmount">₹99</div>
+    <figure class="upi-qr"><img id="payQr" src="" alt="UPI QR code payment ke liye" width="220" height="220" /><figcaption>QR scan karke pay karo<br /><span class="upi-id">7837514213@apl</span></figcaption></figure>
+    <a class="btn btn-upi" id="payUpiBtn" href="#">💳 UPI App Se Pay Karo</a>
+    <button class="btn btn-wa" id="payWaBtn" type="button">💬 WhatsApp Par Order Karo</button>
+    <button class="btn btn-plain" id="payCopyBtn" type="button">📋 UPI ID Copy Karo</button>
+    <p class="pay-note">Payment ke baad WhatsApp par screenshot, naam aur date bhej do — HD card 10 minute mein mil jayega.</p>
+    <button class="pay-close" id="payClose" type="button">✕ Band Karo</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -837,7 +875,7 @@ function render(){
   $("previewStage").innerHTML = cardHTML(d, t);
   $("previewCap").textContent = "Design: " + t.name + (t.premium ? " 💎 Premium ₹99" : " (Free)") + "  •  " + d.bride + " ♥ " + d.groom;
   $("premiumNote").classList.toggle("show", !!t.premium);
-  $("btnDownload").textContent = t.premium ? "💎 Premium Design Order Karo — ₹99 (WhatsApp)" : "⬇️ Card Download Karo (Photo)";
+  $("btnDownload").textContent = t.premium ? "💎 Premium Design — UPI Se ₹99 Pay Karo" : "⬇️ Card Download Karo (Photo)";
   $("btnShare2").textContent = t.premium ? "💬 WhatsApp Par Order Karo — ₹99" : "📤 Card Share Karo (WhatsApp / Instagram)";
   $("msgPreview").textContent = messageText(d);
   var cd = $("countdown"), dt = dateObj(d);
@@ -1115,7 +1153,7 @@ $("btnDownload").addEventListener("click", function(){
   });
 });
 $("btnShare").addEventListener("click", function(){
-  if(isPremium()){ orderPremiumDesign(); return; }
+  if(isPremium()){ orderPremiumWhatsApp(); return; }
   var d = details(), text = messageText(d);
   cardBlob(function(blob){
     var file = new File([blob], "shaadi-card.png", {type:"image/png"});
@@ -1158,22 +1196,47 @@ function toast(msg){
 $("fNums").addEventListener("input", parseNumbers);
 
 
-/* ---------------- Premium order (WhatsApp) ---------------- */
-/* Sunil: apna WhatsApp number yahan daalo, country code ke saath, bina + ke. Example: "919876543210" */
+/* ---------------- Premium order (UPI + WhatsApp) ---------------- */
 var ORDER_WHATSAPP = "917814541086";
-function orderPremiumDesign(){
+var UPI_ID = "7837514213@apl";
+var payWaMsg = "";
+function upiLink(amount, note){
+  return "upi://pay?pa=" + UPI_ID + "&pn=" + encodeURIComponent("Sunil Kumar")
+    + "&am=" + amount + "&cu=INR&tn=" + encodeURIComponent(note);
+}
+function premiumOrderMsg(){
   var t = ALL_THEMES[state.theme], d = details();
-  var msg = "Namaste! Mujhe Shaadi Card Maker se Premium Design '" + t.name + "' (₹99) order karna hai."
-    + " Naam: " + d.bride + " ♥ " + d.groom + (d.date ? ", Date: " + fmtDate(d, d.lang) : "") + ". Kripya detail bata dijiye.";
+  return "Namaste! Mujhe Shaadi Card Maker se Premium Design '" + t.name + "' (₹99) order karna hai."
+    + " Naam: " + d.bride + " ♥ " + d.groom + (d.date ? ", Date: " + fmtDate(d, d.lang) : "")
+    + ". Payment UPI (" + UPI_ID + ") se kar diya hai / kar raha hu, screenshot bhej raha hu.";
+}
+function openWhatsAppOrder(msg){
   if(ORDER_WHATSAPP){
     window.open("https://wa.me/" + ORDER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
   } else {
     copyText(msg);
-    toast("💎 Premium order message copy ho gaya 📋 WhatsApp number jald hi judega — ₹99 plan");
-    var sec = document.getElementById("premium");
-    if(sec) sec.scrollIntoView({behavior:"smooth"});
+    toast("💎 Order message copy ho gaya 📋");
   }
 }
+function orderPremiumWhatsApp(){ openWhatsAppOrder(premiumOrderMsg()); }
+function orderPremiumDesign(){
+  var t = ALL_THEMES[state.theme];
+  var link = upiLink(99, "Premium Design " + t.name);
+  payWaMsg = premiumOrderMsg();
+  $("payTitle").textContent = "💎 " + t.name + " — Premium Design";
+  $("payAmount").textContent = "₹99";
+  $("payQr").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=" + encodeURIComponent(link);
+  $("payUpiBtn").href = link;
+  $("payUpiBtn").textContent = "💳 UPI App Se Pay Karo — ₹99";
+  $("payModal").classList.add("show");
+}
+$("payClose").addEventListener("click", function(){ $("payModal").classList.remove("show"); });
+$("payModal").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("show"); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") $("payModal").classList.remove("show"); });
+$("payWaBtn").addEventListener("click", function(){ openWhatsAppOrder(payWaMsg || premiumOrderMsg()); });
+$("payCopyBtn").addEventListener("click", function(){
+  copyText(UPI_ID).then(function(){ toast("UPI ID copy ho gayi 📋 " + UPI_ID); });
+});
 document.querySelectorAll(".order-btn").forEach(function(b){
   b.addEventListener("click", function(){
     var plan = b.getAttribute("data-plan");
