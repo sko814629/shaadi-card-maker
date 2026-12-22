@@ -26,7 +26,7 @@
 <meta name="description" content="Free wedding card online banao — Shaadi Card Maker se digital wedding invitation India me WhatsApp par bhejo. 24 designs free, naam-date-venue bharo, photo download karo. Premium photo card ₹99, video invitation ₹199, full set ₹299." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@500;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#fdf6ec; --surface:#fffdf8; --ink:#3d1420; --muted:#7a5a63;
@@ -316,6 +316,69 @@
     min-height:42px;padding:9px 18px;font-weight:800;cursor:pointer}
   .num.sent .send1{background:var(--chip);color:var(--muted);border:1.5px solid var(--line)}
   .num .del{width:36px;height:36px}
+
+  /* ===== 8 asli alag layouts (sirf rang nahi) ===== */
+  .wcard .motif{position:absolute;z-index:1;color:var(--c-accent);pointer-events:none}
+  /* 1 Royal Arch: upar mehrab (arch) frame */
+  .lay-arch .frame{inset:16px 16px 16px;border-radius:999px 999px 14px 14px;border-width:2.5px}
+  .lay-arch .frame::after{border-radius:999px 999px 10px 10px}
+  .lay-arch .corner{display:none}
+  .lay-arch .motif{top:26px;left:50%;transform:translateX(-50%);width:64px;opacity:.95}
+  .lay-arch .in{padding-top:96px}
+  /* 2 Floral: bade phool kone me */
+  .lay-floral .frame{border-style:dashed;border-width:2px}
+  .lay-floral .motif{width:150px;opacity:.9}
+  .lay-floral .m-tl{top:-34px;left:-34px}.lay-floral .m-br{bottom:-34px;right:-34px;transform:rotate(180deg)}
+  .lay-floral .names{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.9rem,7.4vw,2.7rem)}
+  /* 3 Modern minimal: left align, koi frame nahi */
+  .lay-modern .frame,.lay-modern .corner{display:none}
+  .lay-modern .in{align-items:flex-start;text-align:left;padding-left:38px}
+  .lay-modern .names{font-family:"Poppins",sans-serif;font-weight:700;font-size:clamp(1.8rem,7vw,2.5rem);letter-spacing:.01em}
+  .lay-modern .func{font-family:"Poppins",sans-serif;font-size:1.05rem;letter-spacing:.34em;text-transform:uppercase}
+  .lay-modern .sang::before,.lay-modern .sang::after{content:""}
+  .lay-modern .motif{left:38px;top:34px;width:52px;height:5px;background:var(--c-accent);border-radius:99px}
+  .lay-modern .ganesh{margin-top:26px}
+  /* 4 Traditional band: upar-neeche patti + diya kataar */
+  .lay-band .frame{inset:64px 14px;border-radius:6px}
+  .lay-band .corner{display:none}
+  .lay-band .motif{left:0;right:0;height:52px;background:var(--c-accent);color:var(--bg2,#000);
+    display:flex;align-items:center;justify-content:center;gap:14px;font-size:1.25rem;letter-spacing:.5em}
+  .lay-band .m-top{top:0}.lay-band .m-bot{bottom:0}
+  .lay-band .names{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(1.9rem,7.6vw,2.8rem)}
+  /* 5 Mandala center */
+  .lay-mandala .frame{border-radius:50%/42%;inset:12px}
+  .lay-mandala .frame::after{display:none}
+  .lay-mandala .corner{display:none}
+  .lay-mandala .motif{width:78%;left:11%;top:16%;opacity:.28}
+  /* 6 Kalash traditional */
+  .lay-kalash .frame{border-width:3px;border-style:double}
+  .lay-kalash .motif{top:20px;left:50%;transform:translateX(-50%);width:58px}
+  .lay-kalash .in{padding-top:92px}
+  .lay-kalash .func{font-size:1.9rem}
+  /* 7 Oval frame */
+  .lay-oval .frame{inset:18px 34px;border-radius:50%/38%;border-width:2.5px}
+  .lay-oval .frame::after{border-radius:50%/38%}
+  .lay-oval .corner{display:none}
+  .lay-oval .names{font-family:"Playfair Display",serif;font-size:clamp(1.9rem,7.4vw,2.7rem)}
+  /* 8 Split diagonal */
+  .lay-split .frame{display:none}
+  .lay-split .motif{inset:0;background:linear-gradient(155deg,transparent 58%,var(--c-accent) 58.3%,var(--c-accent) 61%,rgba(0,0,0,.22) 61.3%);opacity:.85}
+  .lay-split .corner{display:none}
+  .lay-split .in{justify-content:flex-start;padding-top:56px}
+  /* Gallery thumbs: layout pehchan */
+  .design .thumb .deco{position:absolute;pointer-events:none;color:var(--c-accent)}
+  .t-lay-arch .thumb{border-radius:999px 999px 11px 11px}
+  .t-lay-arch .thumb::after{border-radius:999px 999px 8px 8px}
+  .t-lay-floral .deco{font-size:1.7rem;top:2px;left:6px}
+  .t-lay-modern .thumb{align-items:flex-start;text-align:left;padding-left:14px}
+  .t-lay-modern .thumb::after{display:none}
+  .t-lay-modern .t-names{font-family:"Poppins",sans-serif;font-weight:700;font-size:1rem}
+  .t-lay-band .deco{left:0;right:0;height:16px;background:var(--c-accent)}
+  .t-lay-band .d-top{top:0}.t-lay-band .d-bot{bottom:0}
+  .t-lay-mandala .deco{font-size:3.2rem;opacity:.35;top:50%;left:50%;transform:translate(-50%,-58%)}
+  .t-lay-kalash .deco{font-size:1.5rem;top:4px;left:50%;transform:translateX(-50%)}
+  .t-lay-oval .thumb::after{inset:8px 16px;border-radius:50%/38%}
+  .t-lay-split .deco{inset:0;background:linear-gradient(155deg,transparent 60%,var(--c-accent) 60.5%,rgba(0,0,0,.25) 64%)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Shaadi Card Maker — Free Shaadi Card Online Banaye","url":"https://sko814629.github.io/shaadi-card-maker/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en"],"description":"Free digital wedding invitation maker India ke liye. 24 designs, naam-date-venue bharo, WhatsApp par card bhejo.","offers":[{"@type":"Offer","name":"Free Card","price":"0","priceCurrency":"INR"},{"@type":"Offer","name":"Premium Photo Card","price":"99","priceCurrency":"INR"},{"@type":"Offer","name":"Video Invitation","price":"199","priceCurrency":"INR"},{"@type":"Offer","name":"Full Set","price":"299","priceCurrency":"INR"}]}
@@ -592,6 +655,23 @@ var THEMES = [
  {name:"Teal Mor", bg1:"#0e7c86", bg2:"#074a52", accent:"#ffe8a3", ink:"#ecfeff", sub:"#b5e3e8", pat:"pat-dots"}
 ];
 var state = { theme: 0, numbers: [], sent: {}, photo: "" };
+/* 24 designs = 8 asli layouts x 3 rang. Adjacent design hamesha alag layout. */
+var LAYOUTS = ["arch","floral","modern","band","mandala","kalash","oval","split",
+               "mandala","arch","split","floral","kalash","modern","band","oval",
+               "floral","split","kalash","mandala","oval","band","arch","modern"];
+THEMES.forEach(function(t,i){ t.lay = LAYOUTS[i]; });
+var MOTIFS = {
+  arch: '<svg class="motif" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="50" r="19" stroke="currentColor" stroke-width="1.6"/><path d="M50 8v14M50 78v14M8 50h14M78 50h14M20 20l10 10M70 70l10 10M80 20L70 30M30 70L20 80" stroke="currentColor" stroke-width="2.4"/><circle cx="50" cy="50" r="6" fill="currentColor"/></svg>',
+  floral: '<svg class="motif m-tl" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="34" cy="20" r="17"/><circle cx="58" cy="30" r="14"/><circle cx="24" cy="46" r="14"/><circle cx="48" cy="52" r="12"/><circle cx="14" cy="72" r="10"/></g><circle cx="38" cy="38" r="7" fill="#fff" opacity=".75"/></svg>'
+        + '<svg class="motif m-br" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="34" cy="20" r="17"/><circle cx="58" cy="30" r="14"/><circle cx="24" cy="46" r="14"/><circle cx="48" cy="52" r="12"/><circle cx="14" cy="72" r="10"/></g><circle cx="38" cy="38" r="7" fill="#fff" opacity=".75"/></svg>',
+  modern: '<span class="motif"></span>',
+  band: '<span class="motif m-top">🪔 🪔 🪔 🪔 🪔</span><span class="motif m-bot">🪔 🪔 🪔 🪔 🪔</span>',
+  mandala: '<svg class="motif" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 7"/><circle cx="100" cy="100" r="46" stroke="currentColor" stroke-width="2"/><path d="M100 8v30M100 162v30M8 100h30M162 100h30M35 35l21 21M144 144l21 21M165 35l-21 21M56 144l-21 21" stroke="currentColor" stroke-width="2.4"/></svg>',
+  kalash: '<svg class="motif" viewBox="0 0 80 100"><path d="M40 4c7 9 7 15 0 21-7-6-7-12 0-21z" fill="currentColor"/><ellipse cx="40" cy="32" rx="17" ry="7" fill="currentColor"/><path d="M18 42h44c3 26-8 46-22 46S15 68 18 42z" fill="currentColor"/><rect x="26" y="90" width="28" height="6" rx="3" fill="currentColor"/></svg>',
+  oval: '',
+  split: '<span class="motif"></span>'
+};
+
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -637,8 +717,8 @@ var DIYA = '<svg class="diya" viewBox="0 0 64 34" fill="none" aria-hidden="true"
 function cardHTML(d, t){
   var hindi = d.lang !== "en";
   var nameCls = (hasHindi(d.bride) || hasHindi(d.groom)) ? "names hindi" : "names";
-  return '<div class="wcard" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+';--c-sub:'+t.sub+'">'
-    + '<div class="pat '+t.pat+'"></div><div class="frame"></div>'
+  return '<div class="wcard lay-'+t.lay+'" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+';--c-sub:'+t.sub+';--bg2:'+t.bg2+'">'
+    + '<div class="pat '+t.pat+'"></div>' + (MOTIFS[t.lay]||'') + '<div class="frame"></div>'
     + CORNER.replace("%CLS%","c-tl") + CORNER.replace("%CLS%","c-tr")
     + CORNER.replace("%CLS%","c-bl") + CORNER.replace("%CLS%","c-br")
     + '<div class="in">'
@@ -708,8 +788,10 @@ function render(){
 function buildDesigns(){
   var d = details();
   $("designGrid").innerHTML = THEMES.map(function(t,i){
-    return '<button type="button" class="design" data-i="'+i+'" aria-pressed="false" aria-label="'+esc(t.name)+' design chuno">'
-      + '<span class="thumb" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+'">'
+    var deco = {floral:'<span class="deco">🌸</span>',band:'<span class="deco d-top"></span><span class="deco d-bot"></span>',
+      mandala:'<span class="deco">✿</span>',kalash:'<span class="deco">🏺</span>',split:'<span class="deco"></span>'}[t.lay] || '';
+    return '<button type="button" class="design t-lay-'+t.lay+'" data-i="'+i+'" aria-pressed="false" aria-label="'+esc(t.name)+' design chuno">'
+      + '<span class="thumb" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+'">' + deco
       + '<span class="t-func">शुभ विवाह</span>'
       + '<span class="t-names">'+esc(firstName(d.bride))+'</span>'
       + '<span class="t-heart">♥</span>'
@@ -852,8 +934,25 @@ function drawCardCanvas(photoImg){
     });
   }
   x.restore();
+  /* layout decoration (download photo me bhi alag design) */
+  x.save(); x.strokeStyle = t.accent; x.fillStyle = t.accent;
+  if(t.lay === "band"){ x.fillRect(0,0,W,104); x.fillRect(0,H-104,W,104); }
+  else if(t.lay === "split"){ x.globalAlpha=.85; x.beginPath(); x.moveTo(0,H*.78); x.lineTo(W,H*.52); x.lineTo(W,H); x.lineTo(0,H); x.closePath(); x.fill(); x.globalAlpha=1; }
+  else if(t.lay === "mandala"){ x.globalAlpha=.3; x.lineWidth=4;
+    [360,272,178].forEach(function(r){ x.beginPath(); x.arc(W/2,H*.42,r,0,7); x.stroke(); }); x.globalAlpha=1; }
+  else if(t.lay === "floral"){ x.globalAlpha=.9;
+    [[70,60,86],[190,40,60],[40,190,62],[W-70,H-60,86],[W-190,H-40,60],[W-40,H-190,62]].forEach(function(c){
+      x.beginPath(); x.arc(c[0],c[1],c[2],0,7); x.fill(); }); x.globalAlpha=1; }
+  else if(t.lay === "arch"){ x.lineWidth=7; x.beginPath();
+    x.moveTo(90,H-70); x.lineTo(90,470); x.arc(W/2,470,W/2-90,Math.PI,0); x.lineTo(W-90,H-70); x.stroke(); }
+  else if(t.lay === "oval"){ x.lineWidth=7; x.beginPath(); x.ellipse(W/2,H/2,W/2-110,H/2-70,0,0,7); x.stroke(); }
+  else if(t.lay === "kalash"){ x.beginPath(); x.ellipse(W/2,120,64,24,0,0,7); x.fill();
+    x.beginPath(); x.moveTo(W/2-82,140); x.quadraticCurveTo(W/2-70,262,W/2,268);
+    x.quadraticCurveTo(W/2+70,262,W/2+82,140); x.closePath(); x.fill(); }
+  x.restore();
   /* frames */
-  x.strokeStyle = t.accent; x.lineWidth = 4; x.strokeRect(42,42,W-84,H-84);
+  x.strokeStyle = t.accent; x.lineWidth = 4;
+  if(t.lay !== "modern" && t.lay !== "split" && t.lay !== "arch" && t.lay !== "oval") x.strokeRect(42,42,W-84,H-84);
   x.globalAlpha = .65; x.lineWidth = 2; x.strokeRect(60,60,W-120,H-120); x.globalAlpha = 1;
   /* corners */
   [[42,42,1,1],[W-42,42,-1,1],[42,H-42,1,-1],[W-42,H-42,-1,-1]].forEach(function(c){
@@ -862,8 +961,10 @@ function drawCardCanvas(photoImg){
     x.beginPath(); x.arc(66,16,5,0,7); x.fill();
     x.beginPath(); x.arc(16,66,5,0,7); x.fill(); x.restore();
   });
-  x.textAlign = "center";
-  var cx = W/2, y = photoImg ? 150 : 215;
+  var modern = t.lay === "modern";
+  x.textAlign = modern ? "left" : "center";
+  var cx = modern ? 120 : W/2, y = photoImg ? 150 : 215;
+  if(modern){ x.fillStyle = t.accent; x.fillRect(120, 92, 150, 14); y = 215; }
   function line(txt, font, color, dy){
     x.font = font; x.fillStyle = color; x.fillText(txt, cx, y, W-220); y += dy;
   }
@@ -887,7 +988,11 @@ function drawCardCanvas(photoImg){
   line(hindi ? "हमारे परिवार की ओर से आपको सादर निमंत्रण है" : "Together with their families, you are cordially invited",
        "38px Mukta, sans-serif", t.sub, 108);
   var nameFont = (hasHindi(d.bride)||hasHindi(d.groom))
-    ? "84px 'Tiro Devanagari Hindi', serif" : "118px 'Great Vibes', cursive";
+    ? "84px 'Tiro Devanagari Hindi', serif"
+    : modern ? "bold 96px Poppins, sans-serif"
+    : (t.lay==="floral"||t.lay==="oval") ? "italic 600 104px 'Playfair Display', serif"
+    : t.lay==="band" ? "96px 'Tiro Devanagari Hindi', serif"
+    : "118px 'Great Vibes', cursive";
   line(d.bride, nameFont, t.ink, 92);
   line(hindi ? "— संग —" : "— weds —", "48px 'Tiro Devanagari Hindi', serif", t.accent, 104);
   line(d.groom, nameFont, t.ink, 96);
