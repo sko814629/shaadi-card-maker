@@ -252,7 +252,7 @@
   .faq summary{font-weight:800;cursor:pointer;font-size:1.05rem}
   .faq p{color:var(--muted);margin:10px 0 0}
   .btn:focus-visible,.design:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  @media (min-width:901px){.steps,.why{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:901px){.steps{grid-template-columns:repeat(4,1fr)}.why{grid-template-columns:repeat(3,1fr)}}
   @media (min-width:1100px){.plans{grid-template-columns:repeat(4,1fr)}}
   @media (max-width:1024px){
     .maker{grid-template-columns:1fr}
@@ -307,6 +307,15 @@
   .share-site .btn{min-height:50px}
   footer .kw{max-width:52em;margin:14px auto 0;font-size:.94rem;line-height:1.65}
   footer .kw b{color:var(--ink)}
+
+  .nums{flex-direction:column;align-items:stretch;gap:9px}
+  .num{justify-content:space-between;border-radius:14px;padding:9px 10px 9px 16px;min-height:54px}
+  .num .who{font-weight:800;letter-spacing:.02em}
+  .num .acts{display:inline-flex;gap:8px;align-items:center}
+  .num .send1{background:linear-gradient(135deg,#25c05e,var(--wa-dark));color:#fff;border:0;border-radius:999px;
+    min-height:42px;padding:9px 18px;font-weight:800;cursor:pointer}
+  .num.sent .send1{background:var(--chip);color:var(--muted);border:1.5px solid var(--line)}
+  .num .del{width:36px;height:36px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Shaadi Card Maker — Free Shaadi Card Online Banaye","url":"https://sko814629.github.io/shaadi-card-maker/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en"],"description":"Free digital wedding invitation maker India ke liye. 24 designs, naam-date-venue bharo, WhatsApp par card bhejo.","offers":[{"@type":"Offer","name":"Free Card","price":"0","priceCurrency":"INR"},{"@type":"Offer","name":"Premium Photo Card","price":"99","priceCurrency":"INR"},{"@type":"Offer","name":"Video Invitation","price":"199","priceCurrency":"INR"},{"@type":"Offer","name":"Full Set","price":"299","priceCurrency":"INR"}]}
@@ -343,12 +352,13 @@
 
 <main class="wrap">
   <section aria-label="Kaise kaam karta hai">
-    <h2>Sirf 3 step mein card taiyaar</h2>
+    <h2>Sirf 4 step mein card taiyaar</h2>
     <p class="sub">Koi printing nahi, koi courier nahi, koi intezaar nahi. Ghar baithe card banao aur pure parivaar ko bhej do.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Design chuno</h3><p>24 khoobsurat designs — Royal Maroon se Haldi Yellow tak. Jo pasand aaye, uspar tap karo.</p></div>
       <div class="step"><div class="n">2</div><h3>Details bharo</h3><p>Dulha-dulhan ke naam, shaadi ki date, time aur venue ka address. Card saath-saath banta jayega.</p></div>
-      <div class="step"><div class="n">3</div><h3>WhatsApp par bhejo</h3><p>Sabke number ek saath daalo, phir ek button se ek-ek karke WhatsApp par bhejte jao — number dobara likhne ki jhanjhat nahi.</p></div>
+      <div class="step"><div class="n">3</div><h3>Download / Share karo</h3><p>Card ki photo download karo, ya Share button se photo + message seedha WhatsApp / Instagram par bhejo.</p></div>
+      <div class="step"><div class="n">4</div><h3>Number add karke bhejo</h3><p>10, 20, 30 — jitne chaaho WhatsApp number ek saath daalo. List ban jayegi, phir har number ke saamne wale <b>Bhejo</b> button se ek-ek karke bhejo.</p></div>
     </div>
   </section>
 
@@ -422,10 +432,10 @@
         </div>
 
         <div class="panel" id="sendPanel">
-          <h3>📲 Step 3 — WhatsApp par bhejo</h3>
-          <p class="hint">Jin-jin ko card bhejna hai, unke WhatsApp number yahan ek saath daal do — har line mein ek number, ya comma laga kar. Delhi wala, Mumbai wala, gaon wala — sab ek jagah.</p>
+          <h3>📲 Step 4 — Number add karke WhatsApp par bhejo</h3>
+          <p class="hint"><b>10, 20, 30 — jitne chaaho number ek hi baar mein daal do.</b> Har line mein ek number, ya comma laga kar. Neeche list ban jayegi — har number ke saamne <b>Bhejo</b> button hoga. <b>WhatsApp auto bulk-send allow nahi karta, isliye ek-ek karke bhejna hai</b> — Bhejo dabao, WhatsApp khulega, Send dabao, wapas aakar agla. Upar progress dikhega kitne bhej diye.</p>
           <label class="f"><span>WhatsApp numbers</span>
-            <textarea id="fNums" placeholder="9876543210&#10;9812345678, 9988776655&#10;+91 91234 56789" autocomplete="off"></textarea>
+            <textarea id="fNums" rows="7" style="min-height:168px;font-size:1.05rem" placeholder="9876543210&#10;9812345678, 9988776655&#10;+91 91234 56789" autocomplete="off"></textarea>
           </label>
           <div class="nums" id="numList" aria-live="polite"></div>
           <div class="progress" id="prog"><i id="progBar"></i></div>
@@ -448,10 +458,11 @@
         <div class="card-stage" id="previewStage"></div>
         <p class="preview-cap" id="previewCap"></p>
         <p class="countdown" id="countdown"></p>
+        <h3 style="text-align:center;margin:20px 0 0">⬇️ Step 3 — Download / Share karo</h3>
         <div class="actions">
           <button class="btn btn-maroon" id="btnDownload" type="button">⬇️ Card Download Karo (Photo)</button>
           <button class="btn btn-wa" id="btnShare2" type="button">📤 Card Share Karo (WhatsApp / Instagram)</button>
-          <a class="btn btn-plain" href="#sendPanel" style="text-decoration:none">📲 WhatsApp Par Bhejne Jao</a>
+          <a class="btn btn-plain" href="#sendPanel" style="text-decoration:none">📲 Step 4 — Number Add Karke Bhejo</a>
         </div>
         <div class="note">Download ki hui photo <b>Instagram story, status aur WhatsApp</b> — har jagah chalegi. Size 1080×1350 hai, bilkul saaf dikhegi.</div>
       </div>
@@ -753,10 +764,13 @@ function parseNumbers(){
 }
 function renderNumbers(){
   var box = $("numList");
-  box.innerHTML = state.numbers.map(function(n){
+  box.innerHTML = state.numbers.map(function(n, i){
     var sent = state.sent[n];
-    return '<span class="num'+(sent?" sent":"")+'">' + (sent ? '<span class="tick">✓ Bhej diya</span>' : '') + "+91 " + n
-      + '<button type="button" data-del="'+n+'" aria-label="'+n+' hatao">×</button></span>';
+    return '<span class="num'+(sent?" sent":"")+'"><span class="who">' + (i+1) + '. +91 ' + n
+      + (sent ? ' <span class="tick">✓ Bhej diya</span>' : '') + '</span>'
+      + '<span class="acts"><button type="button" class="send1" data-send="'+n+'">'
+      + (sent ? "Dobara Bhejo" : "💬 Bhejo") + '</button>'
+      + '<button type="button" class="del" data-del="'+n+'" aria-label="'+n+' hatao">×</button></span></span>';
   }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-del]"), function(b){
     b.addEventListener("click", function(){
@@ -767,14 +781,25 @@ function renderNumbers(){
       renderNumbers();
     });
   });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-send]"), function(b){
+    b.addEventListener("click", function(){ sendTo(b.getAttribute("data-send")); });
+  });
   var total = state.numbers.length;
   var done = state.numbers.filter(function(n){ return state.sent[n]; }).length;
   $("prog").style.display = total ? "block" : "none";
   $("progBar").style.width = total ? Math.round(done/total*100) + "%" : "0";
   $("sendStatus").textContent = total
-    ? (done === total ? "🎉 Sab " + total + " logo ko bhej diya! Badhai ho!" : done + " / " + total + " logo ko bhej diya")
+    ? (done === total ? "🎉 Sab " + total + " logo ko bhej diya! Badhai ho!" : done + " / " + total + " logo ko bhej diya — " + (total-done) + " bache hain")
     : "";
   updateSendBtn();
+}
+function sendTo(n){
+  var url = "https://wa.me/91" + n + "?text=" + encodeURIComponent(messageText(details()));
+  window.open(url, "_blank");
+  state.sent[n] = 1;
+  renderNumbers();
+  var left = state.numbers.filter(function(x){ return !state.sent[x]; }).length;
+  toast(left ? "WhatsApp mein Send dabao, phir wapas aakar agla bhejo (" + left + " bache)" : "Aakhri wala khul gaya — Send dabao 🎉");
 }
 function nextUnsent(){
   for(var i=0;i<state.numbers.length;i++) if(!state.sent[state.numbers[i]]) return state.numbers[i];
@@ -796,12 +821,7 @@ $("btnSendAll").addEventListener("click", function(){
   }
   var n = nextUnsent();
   if(!n){ state.sent = {}; renderNumbers(); n = nextUnsent(); }
-  var url = "https://wa.me/91" + n + "?text=" + encodeURIComponent(messageText(details()));
-  window.open(url, "_blank");
-  state.sent[n] = 1;
-  renderNumbers();
-  var left = state.numbers.filter(function(x){ return !state.sent[x]; }).length;
-  toast(left ? "WhatsApp mein Send dabao, phir wapas aakar agla bhejo (" + left + " bache)" : "Aakhri wala khul gaya — Send dabao 🎉");
+  sendTo(n);
 });
 
 /* ---------------- Card photo (canvas) ---------------- */
