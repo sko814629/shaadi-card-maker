@@ -455,6 +455,113 @@
   @keyframes cardZoom{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.07) rotate(1deg)}}
   @media (prefers-reduced-motion:reduce){#previewStage .wcard{animation:none}}
   #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+  /* ===== Luxury showroom look (King-of-Cards inspired, apna design) ===== */
+  .topbar{background:linear-gradient(90deg,#3d0616,#6d0f2b,#3d0616);color:#ffe9c4;text-align:center;
+    font-weight:700;font-size:.94rem;padding:9px 14px;letter-spacing:.02em}
+  .topbar b{color:#e8c268}
+  .brandbar{position:sticky;top:0;z-index:60;background:rgba(253,246,236,.94);backdrop-filter:blur(8px);
+    border-bottom:2px solid #e8c268;box-shadow:0 8px 24px rgba(109,15,43,.10)}
+  @media (prefers-color-scheme:dark){.brandbar{background:rgba(24,10,16,.94)}}
+  .brand-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+  .brand .crown{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;
+    background:radial-gradient(circle at 35% 30%,#a81f4a,#4a081c);border:2px solid #e8c268;
+    box-shadow:0 8px 20px rgba(109,15,43,.35)}
+  .brand .bname{font-family:"Marcellus",serif;font-size:1.28rem;line-height:1.05;color:var(--maroon2)}
+  @media (prefers-color-scheme:dark){.brand .bname{color:#e8c268}}
+  .brand .bsub{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .brand-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .brand-links a{text-decoration:none;font-weight:800;color:var(--ink);padding:9px 14px;border-radius:999px;font-size:.96rem}
+  .brand-links a:hover{background:var(--chip)}
+  .brand-links a.cta{background:linear-gradient(135deg,#e8c268,#c9962e);color:#3d2403;box-shadow:0 8px 20px rgba(201,150,46,.4)}
+  @media (max-width:640px){.brand-links a:not(.cta){display:none}.brand .bname{font-size:1.12rem}}
+
+  .hero{border-bottom:4px solid #e8c268}
+  .hero-in{padding:64px 0 72px}
+  .hero h1{font-size:clamp(2.5rem,6.2vw,4.3rem)}
+  .eyebrow{display:inline-block;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;
+    color:#e8c268;margin:0 0 12px}
+  .ornament{display:flex;align-items:center;gap:12px;margin:20px 0 4px;color:#e8c268;font-size:1.05rem;max-width:420px}
+  .ornament::before,.ornament::after{content:"";height:1.5px;flex:1;
+    background:linear-gradient(90deg,transparent,#e8c268,transparent)}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px;max-width:560px}
+  .hero-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(232,194,104,.45);border-radius:16px;
+    padding:12px 8px;text-align:center}
+  .hero-stats b{display:block;font-family:"Marcellus",serif;font-size:1.45rem;color:#e8c268;line-height:1.1}
+  .hero-stats span{font-size:.82rem;font-weight:700;color:#f3ddc4}
+  @media (max-width:900px){.hero-stats{margin-inline:auto}.ornament{margin-inline:auto}}
+  @media (max-width:480px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+  .hero-show{position:relative;justify-self:center}
+  .hero-show::before{content:"";position:absolute;inset:-22px -14px;border:1.5px solid rgba(232,194,104,.55);
+    border-radius:999px 999px 26px 26px;pointer-events:none}
+  .hero-show::after{content:"";position:absolute;inset:-34px -26px;border:1px solid rgba(232,194,104,.25);
+    border-radius:999px 999px 32px 32px;pointer-events:none}
+  .hero-show .wcard{width:min(440px,92vw)}
+  .float-badge{position:absolute;z-index:5;background:linear-gradient(135deg,#fff7e0,#f3ddae);color:#5a3405;
+    font-weight:800;font-size:.88rem;border:1.5px solid #c9962e;border-radius:999px;padding:8px 15px;
+    box-shadow:0 14px 30px rgba(0,0,0,.35);white-space:nowrap}
+  .fb1{top:26px;left:-30px;transform:rotate(-5deg)}
+  .fb2{bottom:96px;right:-34px;transform:rotate(4deg)}
+  .fb3{bottom:18px;left:-22px;transform:rotate(-3deg)}
+  @media (max-width:560px){.fb1{left:-4px}.fb2{right:-4px}.fb3{left:0}.float-badge{font-size:.8rem;padding:7px 12px}}
+
+  .sec-eyebrow{text-align:center;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
+    font-size:.8rem;color:#a8791f;margin:0 0 8px}
+  @media (prefers-color-scheme:dark){.sec-eyebrow{color:#e8c268}}
+  .lux-head{text-align:center}
+  .lux-head h2::after{left:50%;transform:translateX(-50%)}
+  .lux-head .sub{margin-inline:auto}
+  .collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;padding-bottom:16px}
+  .coll{border-radius:22px;overflow:hidden;border:2px solid rgba(201,150,46,.55);background:var(--surface);
+    box-shadow:0 18px 40px rgba(61,20,32,.16);transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+  .coll:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(61,20,32,.28)}
+  .coll .art{position:relative;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px 20px;color:#fdf3df;overflow:hidden}
+  .coll .art::after{content:"";position:absolute;inset:12px;border:1.5px solid rgba(232,194,104,.75);
+    border-radius:14px;pointer-events:none}
+  .coll .art.arch::after{border-radius:999px 999px 14px 14px}
+  .coll .motif-big{font-size:2.6rem;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+  .coll .art .cfunc{font-family:"Tiro Devanagari Hindi",serif;color:#e8c268;margin:10px 0 0;font-size:1.05rem}
+  .coll .art .cnames{font-family:"Great Vibes",cursive;font-size:2.35rem;line-height:1.15;margin:2px 0 0}
+  .coll .art .cdate{font-family:"Marcellus",serif;letter-spacing:.18em;font-size:.85rem;color:#f3ddc4;margin:8px 0 0}
+  .coll .price-chip2{position:absolute;top:18px;right:18px;z-index:2;background:linear-gradient(135deg,#e8c268,#c9962e);
+    color:#3d2403;font-weight:800;font-size:.8rem;padding:4px 13px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+  .coll .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .coll h3{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:1.28rem}
+  .coll p{margin:0;color:var(--muted);flex:1}
+  .coll .btn{justify-content:center;margin-top:10px}
+  .art-royal{background:radial-gradient(420px 240px at 50% -10%,#a81f4a,transparent 65%),linear-gradient(160deg,#7d1233,#3d0616)}
+  .art-floral{background:radial-gradient(300px 200px at 12% 8%,rgba(255,150,180,.55),transparent 60%),radial-gradient(300px 200px at 88% 92%,rgba(255,150,180,.45),transparent 60%),linear-gradient(160deg,#8f1d4e,#4a0a2a)}
+  .art-modern{background:linear-gradient(155deg,#fdf6ec 55%,#e8c268 55.4%,#6d0f2b 72%);color:#3d1420}
+  .coll .art-modern .cfunc{color:#8f173c}
+  .coll .art-modern .cnames{font-family:"Poppins",sans-serif;font-weight:700;font-size:1.8rem}
+  .coll .art-modern .cdate{color:#7a5a63}
+  .art-palace{background:radial-gradient(420px 240px at 50% -10%,#3a3a3a,transparent 65%),linear-gradient(160deg,#1c1c22,#000)}
+  .art-trad{background:repeating-linear-gradient(45deg,rgba(232,194,104,.10) 0 2px,transparent 2px 16px),linear-gradient(160deg,#14532d,#06281a)}
+
+  .steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding-bottom:8px}
+  .steps5 .step{position:relative;padding-top:30px}
+  .steps5 .step .n{position:absolute;top:-18px;left:20px;border:2.5px solid #e8c268;box-shadow:0 10px 22px rgba(109,15,43,.3)}
+  @media (max-width:1080px){.steps5{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}}
+  @media (max-width:900px){.steps5 .step .n{left:50%;transform:translateX(-50%)}.steps5 .step{text-align:center}}
+
+  .promo-banner{margin:46px 0 6px;border-radius:26px;overflow:hidden;position:relative;color:#fdf3df;text-align:center;
+    padding:52px 24px;border:2px solid #e8c268;
+    background:radial-gradient(700px 320px at 85% -20%,#a81f4a,transparent 60%),radial-gradient(600px 300px at 8% 115%,#7c4a12,transparent 55%),linear-gradient(150deg,#4a081c,#6d0f2b 55%,#3d0616)}
+  .promo-banner h2{color:#fdf3df;background:none;-webkit-text-fill-color:#fdf3df;font-size:clamp(1.8rem,4.4vw,2.7rem);padding-bottom:0}
+  .promo-banner h2::after{display:none}
+  .promo-banner h2 .script{font-family:"Great Vibes",cursive;color:#e8c268;font-size:1.25em}
+  .promo-banner p{color:#f3ddc4;max-width:40em;margin:10px auto 24px;font-size:1.08rem}
+
+  .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;padding-bottom:14px}
+  .trust .tcard{background:var(--surface);border:1.5px solid rgba(201,150,46,.5);border-radius:20px;padding:24px 22px;
+    box-shadow:0 14px 34px rgba(61,20,32,.10);transition:transform .18s ease}
+  .trust .tcard:hover{transform:translateY(-4px)}
+  .trust .stars{color:#c9962e;letter-spacing:.18em;font-size:1.05rem}
+  .trust h3{margin:8px 0 6px;font-size:1.14rem}
+  .trust p{margin:0;color:var(--muted)}
+  .trust-note{text-align:center;color:var(--muted);font-weight:700;margin:4px auto 40px;max-width:46em}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Shaadi Card Maker — Free Shaadi Card Online Banaye","url":"https://shaadi-card-maker.sk0814629.workers.dev/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en"],"description":"Free digital wedding invitation maker India ke liye. 24 designs, naam-date-venue bharo, WhatsApp par card bhejo.","offers":[{"@type":"Offer","name":"Free Card","price":"0","priceCurrency":"INR"},{"@type":"Offer","name":"Premium Photo Card","price":"99","priceCurrency":"INR"},{"@type":"Offer","name":"Video Invitation","price":"199","priceCurrency":"INR"},{"@type":"Offer","name":"Full Set","price":"299","priceCurrency":"INR"}]}
@@ -470,10 +577,27 @@
 </head>
 <body>
 
+<div class="topbar">👑 <b>24 Designs Bilkul Free</b> &nbsp;·&nbsp; Premium Luxury Card sirf ₹99 &nbsp;·&nbsp; Koi Login Nahi</div>
+<nav class="brandbar" aria-label="Main menu">
+  <div class="wrap brand-in">
+    <a class="brand" href="#hero">
+      <span class="crown" aria-hidden="true">👑</span>
+      <span><span class="bname">Shaadi Card Wala</span><br /><span class="bsub">Luxury Digital Invitation</span></span>
+    </a>
+    <div class="brand-links">
+      <a href="#collection">Collection</a>
+      <a href="#designs">24 Designs</a>
+      <a href="#premium">Premium ₹99</a>
+      <a class="cta" href="#maker">💌 Card Banao</a>
+    </div>
+  </div>
+</nav>
+
 <header class="hero" id="hero">
   <div class="wrap hero-in">
     <div>
       <p class="om">॥ श्री गणेशाय नमः ॥</p>
+      <p class="eyebrow">👑 Luxury Digital Wedding Collection</p>
       <p class="hero-badge">🇮🇳 India ka Free Digital Wedding Card</p>
       <h1>शादी का कार्ड,<br /><span class="script">ab phone se</span><br />sabko bhejo!</h1>
       <p class="lead">Paper card chhapwane aur courier karne ki tension khatam. Design chuno, dulha-dulhan ka naam aur date bharo — aur card WhatsApp par Delhi, Mumbai, gaon — har jagah ke rishtedaaron ko bhejo.</p>
@@ -481,23 +605,73 @@
         <a class="btn btn-gold" href="#maker">💌 Apna Card Banao</a>
         <a class="btn btn-ghost" href="#designs">24 Designs Dekho</a>
       </div>
+      <div class="ornament" aria-hidden="true">✦ ❁ ✦</div>
       <div class="hero-points">
         <span>Bilkul Free</span><span>2 Minute Mein Taiyaar</span><span>WhatsApp Par Turant Bhejo</span><span>🎵 Music + Shayari + RSVP Free</span>
       </div>
+      <div class="hero-stats" aria-label="Website ki khaas baatein">
+        <div><b>24</b><span>Free Designs</span></div>
+        <div><b>8</b><span>Premium Luxury</span></div>
+        <div><b>₹0</b><span>Se Shuruaat</span></div>
+        <div><b>HD</b><span>2160×2700 Card</span></div>
+      </div>
     </div>
-    <div class="card-stage" id="heroStage" aria-hidden="true"></div>
+    <div class="hero-show">
+      <span class="float-badge fb1">💎 Premium ₹99</span>
+      <span class="float-badge fb2">📲 WhatsApp Ready</span>
+      <span class="float-badge fb3">💌 Bilkul Free</span>
+      <div class="card-stage" id="heroStage" aria-hidden="true"></div>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section aria-label="Kaise kaam karta hai">
-    <h2>Sirf 4 step mein card taiyaar</h2>
-    <p class="sub">Koi printing nahi, koi courier nahi, koi intezaar nahi. Ghar baithe card banao aur pure parivaar ko bhej do.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Design chuno</h3><p>24 khoobsurat designs — Royal Maroon se Haldi Yellow tak. Jo pasand aaye, uspar tap karo.</p></div>
-      <div class="step"><div class="n">2</div><h3>Details bharo</h3><p>Dulha-dulhan ke naam, shaadi ki date, time aur venue ka address. Card saath-saath banta jayega.</p></div>
-      <div class="step"><div class="n">3</div><h3>Download / Share karo</h3><p>Card ki photo download karo, ya Share button se photo + message seedha WhatsApp / Instagram par bhejo.</p></div>
-      <div class="step"><div class="n">4</div><h3>Number add karke bhejo</h3><p>10, 20, 30 — jitne chaaho WhatsApp number ek saath daalo. List ban jayegi, phir har number ke saamne wale <b>Bhejo</b> button se ek-ek karke bhejo.</p></div>
+    <p class="sec-eyebrow">✦ Aasan Tareeka ✦</p>
+    <div class="lux-head"><h2>Sirf 5 step mein card taiyaar</h2>
+    <p class="sub">Koi printing nahi, koi courier nahi, koi intezaar nahi. Ghar baithe card banao aur pure parivaar ko bhej do.</p></div>
+    <div class="steps5">
+      <div class="step"><div class="n">1</div><h3>👑 Design chuno</h3><p>24 free + 8 premium luxury designs — Royal Maroon se Haldi Yellow tak. Jo pasand aaye, tap karo.</p></div>
+      <div class="step"><div class="n">2</div><h3>✍️ Details bharo</h3><p>Dulha-dulhan ke naam, date, time aur venue. Card live banta dikhega.</p></div>
+      <div class="step"><div class="n">3</div><h3>📸 Photo + Shayari</h3><p>Apni photo lagao, pyari si shayari jodo, music ke saath card dekho.</p></div>
+      <div class="step"><div class="n">4</div><h3>⬇️ Download / Share</h3><p>HD card photo download karo, ya Share se photo + message seedha bhejo.</p></div>
+      <div class="step"><div class="n">5</div><h3>📲 WhatsApp par bhejo</h3><p>10, 20, 30 number ek saath daalo, Bhejo button se ek-ek karke bhejo. RSVP se mehmaan confirm bhi karenge.</p></div>
+    </div>
+  </section>
+
+  <section id="collection" aria-label="Luxury collection">
+    <p class="sec-eyebrow">👑 Hamari Collection 👑</p>
+    <div class="lux-head"><h2>Luxury Collection — har shaadi ke liye</h2>
+    <p class="sub">Mehnge paper card jaisa royal look, lekin online aur bilkul free se shuru. Neeche apni pasand ki collection chuno, asli designs maker me dikhenge.</p></div>
+    <div class="collection">
+      <article class="coll">
+        <div class="art art-royal arch"><span class="price-chip2">FREE</span><div class="motif-big">👑</div>
+          <p class="cfunc">॥ शुभ विवाह ॥</p><p class="cnames">Priya &amp; Rahul</p><p class="cdate">14 · 02 · 2027</p></div>
+        <div class="body"><h3>Royal Maroon &amp; Gold</h3>
+          <p>Gehra maroon, sunehri mehrab aur shahi andaaz — sabse zyada pasand ki jaane wali collection.</p>
+          <a class="btn btn-maroon" href="#designs">Ye Designs Dekho</a></div>
+      </article>
+      <article class="coll">
+        <div class="art art-floral"><span class="price-chip2">FREE</span><div class="motif-big">🌸</div>
+          <p class="cfunc">॥ शुभ विवाह ॥</p><p class="cnames">Priya &amp; Rahul</p><p class="cdate">14 · 02 · 2027</p></div>
+        <div class="body"><h3>Phool Wala Floral</h3>
+          <p>Gulabi phool, naram rang aur pyara sa andaaz — Haldi, Mehndi aur Sagai ke liye perfect.</p>
+          <a class="btn btn-maroon" href="#designs">Ye Designs Dekho</a></div>
+      </article>
+      <article class="coll">
+        <div class="art art-modern"><span class="price-chip2">FREE</span><div class="motif-big">✨</div>
+          <p class="cfunc">WEDDING INVITATION</p><p class="cnames">Priya &amp; Rahul</p><p class="cdate">14 · 02 · 2027</p></div>
+        <div class="body"><h3>Modern Minimal</h3>
+          <p>Saaf-suthra, sheher wala style. English card chahiye to ye collection sabse best hai.</p>
+          <a class="btn btn-maroon" href="#designs">Ye Designs Dekho</a></div>
+      </article>
+      <article class="coll">
+        <div class="art art-palace arch"><span class="price-chip2">💎 ₹99</span><div class="motif-big">💎</div>
+          <p class="cfunc">॥ शुभ विवाह ॥</p><p class="cnames">Priya &amp; Rahul</p><p class="cdate">14 · 02 · 2027</p></div>
+        <div class="body"><h3>Premium Palace Luxury</h3>
+          <p>Kaala-sunehra, velvet maroon, emerald — 8 sabse mehnge wale designs. Preview free, HD card ₹99 me.</p>
+          <a class="btn btn-gold" href="#premium">Premium Dekho — ₹99</a></div>
+      </article>
     </div>
   </section>
 
@@ -658,6 +832,13 @@
     </div>
   </section>
 
+  <div class="promo-banner" aria-label="Khaas offer">
+    <p class="eyebrow">✦ Khaas Baat ✦</p>
+    <h2>Paper card par <span class="script">hazaaron rupaye</span> kyun?</h2>
+    <p>Wahi royal shaadi card ab phone se banao — 24 designs bilkul free, premium luxury sirf ₹99. Na printing, na courier, na intezaar. Card seedha rishtedaaron ke WhatsApp par.</p>
+    <a class="btn btn-gold" href="#maker">💌 Abhi Free Card Banao</a>
+  </div>
+
   <section id="premium" aria-label="Premium plans">
     <h2>Premium Card — aur bhi khaas 💎</h2>
     <p class="sub">Free card hamesha free rahega. Kuch aur khaas chahiye to premium order karo — UPI app / QR se payment ya WhatsApp par order, card 10 minute mein ready.</p>
@@ -719,6 +900,23 @@
       </div>
     </div>
     <div class="note"><b>Order kaise hoga?</b> UPI button dabao — PhonePe / GPay / Paytm app amount ke saath khulega, ya QR scan karke pay karo (UPI ID: <span class="upi-id">7837514213@apl</span>). Payment ke baad WhatsApp par screenshot, apna naam aur function ki date bhej do, card 10 minute mein WhatsApp par mil jayega. Chaaho to seedha WhatsApp par bhi order kar sakte ho.</div>
+  </section>
+
+  <section id="bharosa" aria-label="Bharosa">
+    <p class="sec-eyebrow">⭐ Bharosa ⭐</p>
+    <div class="lux-head"><h2>Log hume kyun chunte hain</h2>
+    <p class="sub">Hum fake review nahi likhte. Jo hai, wahi saaf likha hai — pehle khud free me bana kar dekho, phir bharosa karo.</p></div>
+    <div class="trust">
+      <div class="tcard"><div class="stars">★★★★★</div><h3>💌 Pehle free, phir faisla</h3>
+        <p>24 designs bilkul free hain. Premium ka preview bhi free hai — pasand aaye tabhi ₹99 do, warna free card hi kaafi hai.</p></div>
+      <div class="tcard"><div class="stars">★★★★★</div><h3>🔒 Photo aapke phone par</h3>
+        <p>Aapki photo kahin upload nahi hoti. Card aapke phone par hi banta hai, isliye photo bilkul surakshit rehti hai.</p></div>
+      <div class="tcard"><div class="stars">★★★★★</div><h3>💳 Saaf keemat, seedha UPI</h3>
+        <p>₹99, ₹199, ₹299 — keemat pehle se saaf likhi hai. Payment UPI app ya QR se seedha, koi chhupa kharcha nahi.</p></div>
+      <div class="tcard"><div class="stars">★★★★★</div><h3>📲 Koi login, koi jhanjhat nahi</h3>
+        <p>Na account, na password, na app download. Website kholo, 2 minute me card banao aur WhatsApp par bhej do.</p></div>
+    </div>
+    <p class="trust-note">⭐ Aapka card ban jaye to site ka link apne rishtedaaron ko bhi bhej dijiye — unki shaadi me bhi kaam aayega. Yahi hamari asli kamai hai. 🙏</p>
   </section>
 
   <section id="faq" aria-label="Aksar poochhe jaane wale sawaal">
