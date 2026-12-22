@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a081c"/><stop offset=".55" stop-color="#6d0f2b"/><stop offset="1" stop-color="#57102a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9962e"/><stop offset="1" stop-color="#e8c268"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="36" y="36" width="1128" height="558" rx="18" fill="none" stroke="#e8c268" stroke-width="3"/>
+  <rect x="54" y="54" width="1092" height="522" rx="12" fill="none" stroke="#e8c268" stroke-width="1.5" opacity=".65"/>
+  <text x="600" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#e8c268">॥ श्री गणेशाय नमः ॥</text>
+  <text x="600" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="76" fill="#fdf3df">Free Shaadi Card</text>
+  <text x="600" y="348" text-anchor="middle" font-family="Georgia,serif" font-size="76" fill="url(#gold)">Online Banaye</text>
+  <text x="600" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#f3ddc4">24 Designs Free · WhatsApp Par Bhejo · Premium ₹99 Se</text>
+  <text x="600" y="508" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#e8c268">Digital Wedding Card Maker India</text>
+</svg>
