@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Shaadi Card Maker — Free Wedding Card Online, Premium Card ₹99 Se | WhatsApp Par Bhejo</title>
-<meta name="keywords" content="free shaadi card maker, wedding invitation card Hindi, WhatsApp shaadi card, online shaadi card, digital wedding card, shadi card design" />
+<title>Free Shaadi Card Online Banaye — Digital Wedding Card Maker India | WhatsApp Par Bhejo</title>
+<meta name="keywords" content="free wedding card online, shaadi card maker, digital wedding invitation India, free shaadi card maker, wedding invitation card Hindi, WhatsApp shaadi card, online shaadi card, digital wedding card, shadi card design, शादी कार्ड, ऑनलाइन शादी कार्ड, व्हाट्सएप शादी निमंत्रण, डिजिटल शादी कार्ड, मुफ्त शादी कार्ड" />
+<link rel="canonical" href="https://sko814629.github.io/shaadi-card-maker/" />
+<meta property="og:url" content="https://sko814629.github.io/shaadi-card-maker/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Free Shaadi Card Online Banaye — Digital Wedding Card Maker India" />
+<meta name="twitter:description" content="Free digital wedding invitation India ke liye. 24 designs, naam-date bharo, WhatsApp par bhejo. Premium card ₹99 se." />
 <meta name="author" content="Sunil Kumar" />
 <meta name="robots" content="index, follow" />
-<meta property="og:title" content="Free Shaadi Card Maker — WhatsApp Wedding Invitation" />
+<meta property="og:title" content="Free Shaadi Card Online Banaye — Digital Wedding Card Maker India" />
 <meta property="og:description" content="24 Hindi wedding card designs free. Premium photo card ₹99, video invitation ₹199, full set ₹299. Naam, date, venue bharo aur WhatsApp par card bhejo." />
 <meta property="og:type" content="website" />
-<meta name="description" content="24 khoobsurat wedding card designs bilkul free. Naam, date, venue bharo, card banao aur WhatsApp par bhejo. Premium photo card ₹99, video invitation ₹199, Haldi-Mehndi-Reception full set ₹299." />
+<meta name="description" content="Free wedding card online banao — Shaadi Card Maker se digital wedding invitation India me WhatsApp par bhejo. 24 designs free, naam-date-venue bharo, photo download karo. Premium photo card ₹99, video invitation ₹199, full set ₹299." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
@@ -202,7 +207,95 @@
     .panel{padding:19px}
     section{padding-top:40px}
   }
+
+  /* ===== Responsive + attractive overhaul (22 Dec) ===== */
+  html,body{overflow-x:hidden;max-width:100%}
+  img,svg,canvas{max-width:100%}
+  .wrap{max-width:1240px;padding:0 clamp(16px,4vw,36px)}
+  @media (min-width:1600px){.wrap{max-width:1360px}}
+  .hero-in{gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)}
+  .hero-badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);
+    border:1px solid rgba(232,194,104,.55);color:#ffe9c4;font-weight:700;border-radius:999px;
+    padding:7px 16px;margin:0 0 18px;font-size:.95rem}
+  .wcard{width:min(420px,100%)}
+  .wcard .in{padding:clamp(26px,7%,40px) clamp(20px,7%,34px)}
+  .wcard .names{font-size:clamp(2rem,8vw,3rem);overflow-wrap:break-word;max-width:100%}
+  .wcard .photo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid var(--c-accent);
+    box-shadow:0 8px 22px rgba(0,0,0,.35);margin:8px 0 2px;background:#fff}
+  .steps,.why{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+  .maker{grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:clamp(20px,3vw,36px)}
+  .panel{min-width:0}
+  .grid2{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+  input[type=text],input[type=date],input[type=time],select,textarea{min-width:0}
+  .designs{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+  .design{transition:transform .15s ease}
+  .design:hover{transform:translateY(-4px)}
+  .design .thumb{transition:box-shadow .15s ease}
+  .design:hover .thumb{box-shadow:0 14px 28px rgba(61,20,32,.28)}
+  .plans{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+  .plan{margin-top:14px}
+  .countdown{display:none;text-align:center;font-weight:800;font-size:1.05rem;color:var(--maroon2);
+    background:var(--chip);border:1.5px dashed var(--gold);border-radius:999px;padding:10px 16px;margin:16px auto 0;max-width:420px}
+  @media (prefers-color-scheme:dark){.countdown{color:var(--gold2)}}
+  .countdown.show{display:block}
+  .photo-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .photo-row .btn{min-height:50px}
+  input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .faq{display:grid;gap:12px;padding-bottom:44px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .faq summary{font-weight:800;cursor:pointer;font-size:1.05rem}
+  .faq p{color:var(--muted);margin:10px 0 0}
+  .btn:focus-visible,.design:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  @media (min-width:901px){.steps,.why{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:1100px){.plans{grid-template-columns:repeat(4,1fr)}}
+  @media (max-width:1024px){
+    .maker{grid-template-columns:1fr}
+    .sticky{position:static;order:-1}
+    .sticky .wcard{width:min(380px,100%)}
+    .actions{max-width:460px;margin-inline:auto}
+  }
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;text-align:center;padding:40px 0 46px}
+    .hero-badge{margin-inline:auto}
+    .hero p.lead{margin-inline:auto}.hero-cta,.hero-points{justify-content:center}
+    .hero .wcard{width:min(360px,100%)}
+    .steps,.why{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    section{padding-top:38px}
+    .hero-in{padding:34px 0 40px;gap:26px}
+    .hero h1{font-size:clamp(2rem,11vw,2.6rem)}
+    .hero p.lead{font-size:1.05rem}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .hero-cta .btn{justify-content:center;width:100%;min-height:54px}
+    .hero-points{gap:8px 16px;font-size:.94rem}
+    .hero .wcard{width:min(330px,100%)}
+    .designs{grid-template-columns:repeat(3,1fr);gap:10px}
+    .design .t-names{font-size:1.02rem}
+    .design .t-name{font-size:.8rem}
+    .panel{padding:18px 16px;border-radius:16px}
+    .step,.why div{padding:18px}
+    .btn{min-height:52px}
+    .actions .btn{width:100%}
+    .wcard .in{padding:28px 22px}
+    .wcard .func{font-size:1.45rem}
+    .wcard .photo{width:78px;height:78px}
+    .plan{padding:22px 18px}
+    .toast{width:calc(100vw - 32px)}
+  }
+  @media (max-width:380px){
+    .hero-points{flex-direction:column;align-items:center;gap:4px}
+  }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Shaadi card online free me kaise banaye?","acceptedAnswer":{"@type":"Answer","text":"Design chuno, dulha-dulhan ka naam, date, time aur venue bharo, phir card photo download karo ya WhatsApp par bhej do. 24 designs bilkul free hain."}},
+{"@type":"Question","name":"Kya digital wedding invitation WhatsApp par bhej sakte hain?","acceptedAnswer":{"@type":"Answer","text":"Haan, sabke WhatsApp number ek saath daalo aur ek-ek karke card aur message WhatsApp par bhej do. Google Map ka link bhi message me jud jata hai."}},
+{"@type":"Question","name":"Premium shaadi card ki keemat kitni hai?","acceptedAnswer":{"@type":"Answer","text":"Premium photo card 99 rupaye, video invitation 199 rupaye aur Haldi-Mehndi-Shaadi-Reception full set 299 rupaye ka hai. Order WhatsApp par hota hai."}},
+{"@type":"Question","name":"Kya card me photo laga sakte hain?","acceptedAnswer":{"@type":"Answer","text":"Haan, apni photo upload karke card par preview dekh sakte hain aur photo wala card download bhi kar sakte hain."}}
+]}
+</script>
 </head>
 <body>
 
@@ -210,6 +303,7 @@
   <div class="wrap hero-in">
     <div>
       <p class="om">॥ श्री गणेशाय नमः ॥</p>
+      <p class="hero-badge">🇮🇳 India ka Free Digital Wedding Card</p>
       <h1>शादी का कार्ड,<br /><span class="script">ab phone se</span><br />sabko bhejo!</h1>
       <p class="lead">Paper card chhapwane aur courier karne ki tension khatam. Design chuno, dulha-dulhan ka naam aur date bharo — aur card WhatsApp par Delhi, Mumbai, gaon — har jagah ke rishtedaaron ko bhejo.</p>
       <div class="hero-cta">
@@ -236,7 +330,7 @@
   </section>
 
   <section id="maker" aria-label="Card maker">
-    <h2>Apna card banao</h2>
+    <h2>Free Shaadi Card Online Banaye</h2>
     <p class="sub">Neeche details bharo — right side (phone par upar) card live banta dikhega. Naam Hindi ya English, dono chalega.</p>
 
     <div class="maker">
@@ -293,6 +387,12 @@
               <input type="text" id="fMap" placeholder="Maps ka link paste karo" autocomplete="off" />
             </label>
           </div>
+          <div class="photo-row">
+            <label class="btn btn-plain" for="fPhoto" style="cursor:pointer">📸 Apni Photo Lagao</label>
+            <input type="file" id="fPhoto" accept="image/*" />
+            <button class="btn btn-plain" id="btnPhotoRemove" type="button" style="display:none">✕ Photo Hatao</button>
+          </div>
+          <p class="hint" style="margin:8px 0 14px">Photo sirf aapke phone par rehti hai, kahin upload nahi hoti. Card par gol photo dikhegi.</p>
           <label class="f" style="margin-bottom:0"><span>Ek pyara sa message <small>(optional)</small></span>
             <input type="text" id="fMsg" value="Aapki upasthiti hi hamare liye sabse bada aashirwad hai 🙏" maxlength="110" autocomplete="off" />
           </label>
@@ -324,8 +424,10 @@
       <div class="sticky">
         <div class="card-stage" id="previewStage"></div>
         <p class="preview-cap" id="previewCap"></p>
+        <p class="countdown" id="countdown"></p>
         <div class="actions">
           <button class="btn btn-maroon" id="btnDownload" type="button">⬇️ Card Download Karo (Photo)</button>
+          <button class="btn btn-wa" id="btnShare2" type="button">📤 Card Share Karo (WhatsApp / Instagram)</button>
           <a class="btn btn-plain" href="#sendPanel" style="text-decoration:none">📲 WhatsApp Par Bhejne Jao</a>
         </div>
         <div class="note">Download ki hui photo <b>Instagram story, status aur WhatsApp</b> — har jagah chalegi. Size 1080×1350 hai, bilkul saaf dikhegi.</div>
@@ -399,6 +501,17 @@
     </div>
     <div class="note"><b>Order kaise hoga?</b> Button dabao, WhatsApp khulega, bas apna naam aur function ki date bhej do. Payment UPI se, card 10 minute mein WhatsApp par mil jayega. Pasand na aaye to design badal denge.</div>
   </section>
+
+  <section id="faq" aria-label="Aksar poochhe jaane wale sawaal">
+    <h2>Aksar poochhe jaane wale sawaal</h2>
+    <p class="sub">Free wedding card online banane ke baare mein sabse common sawaal.</p>
+    <div class="faq">
+      <details><summary>Shaadi card online free me kaise banaye?</summary><p>Design chuno, dulha-dulhan ka naam, date, time aur venue bharo, phir card photo download karo ya WhatsApp par bhej do. 24 designs bilkul free hain.</p></details>
+      <details><summary>Kya digital wedding invitation WhatsApp par bhej sakte hain?</summary><p>Haan, sabke WhatsApp number ek saath daalo aur ek-ek karke card aur message WhatsApp par bhej do. Google Map ka link bhi message me jud jata hai.</p></details>
+      <details><summary>Premium shaadi card ki keemat kitni hai?</summary><p>Premium photo card ₹99, video invitation ₹199 aur Haldi-Mehndi-Shaadi-Reception full set ₹299 ka hai. Order WhatsApp par hota hai, payment UPI se.</p></details>
+      <details><summary>Kya card me photo laga sakte hain?</summary><p>Haan, apni photo upload karke card par preview dekh sakte hain aur photo wala card download bhi kar sakte hain. Photo aapke phone par hi rehti hai.</p></details>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -439,7 +552,7 @@ var THEMES = [
  {name:"Crimson Red", bg1:"#c1121f", bg2:"#780000", accent:"#ffd60a", ink:"#fff5e6", sub:"#f5c6b8", pat:"pat-arch"},
  {name:"Teal Mor", bg1:"#0e7c86", bg2:"#074a52", accent:"#ffe8a3", ink:"#ecfeff", sub:"#b5e3e8", pat:"pat-dots"}
 ];
-var state = { theme: 0, numbers: [], sent: {} };
+var state = { theme: 0, numbers: [], sent: {}, photo: "" };
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -493,6 +606,7 @@ function cardHTML(d, t){
     +   '<p class="ganesh">' + (hindi ? "॥ श्री गणेशाय नमः ॥" : "With the blessings of Lord Ganesha") + '</p>'
     +   DIYA
     +   '<p class="func">' + esc(hindi ? d.func : (FUNC_EN[d.func] || d.func)) + '</p>'
+    +   (state.photo ? '<img class="photo" src="' + state.photo + '" alt="Dulha dulhan ki photo" />' : '')
     +   '<p class="invite">' + (hindi ? "हमारे परिवार की ओर से आपको सादर निमंत्रण है" : "Together with their families, you are cordially invited") + '</p>'
     +   '<p class="'+nameCls+'">' + esc(d.bride) + '</p>'
     +   '<p class="sang">' + (hindi ? "संग" : "weds") + '</p>'
@@ -535,6 +649,16 @@ function render(){
   $("previewStage").innerHTML = cardHTML(d, t);
   $("previewCap").textContent = "Design: " + t.name + "  •  " + d.bride + " ♥ " + d.groom;
   $("msgPreview").textContent = messageText(d);
+  var cd = $("countdown"), dt = dateObj(d);
+  if(dt){
+    var today = new Date(); today.setHours(0,0,0,0);
+    var days = Math.round((dt - today) / 86400000);
+    cd.textContent = days > 1 ? "⏳ Shaadi me sirf " + days + " din baki hain!"
+      : days === 1 ? "⏳ Kal hai shaadi! Taiyaari poori?"
+      : days === 0 ? "🎉 Aaj hai shaadi! Badhai ho!"
+      : "💐 Shaadi ho gayi — badhai ho!";
+    cd.classList.add("show");
+  } else { cd.classList.remove("show"); }
   var grid = $("designGrid").children;
   for(var i=0;i<grid.length;i++) grid[i].setAttribute("aria-pressed", i===state.theme ? "true" : "false");
   updateSendBtn();
@@ -650,7 +774,7 @@ $("btnSendAll").addEventListener("click", function(){
 });
 
 /* ---------------- Card photo (canvas) ---------------- */
-function drawCardCanvas(){
+function drawCardCanvas(photoImg){
   var d = details(), t = THEMES[state.theme], hindi = d.lang !== "en";
   var W = 1080, H = 1350;
   var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -688,7 +812,7 @@ function drawCardCanvas(){
     x.beginPath(); x.arc(16,66,5,0,7); x.fill(); x.restore();
   });
   x.textAlign = "center";
-  var cx = W/2, y = 215;
+  var cx = W/2, y = photoImg ? 150 : 215;
   function line(txt, font, color, dy){
     x.font = font; x.fillStyle = color; x.fillText(txt, cx, y, W-220); y += dy;
   }
@@ -700,6 +824,15 @@ function drawCardCanvas(){
   x.beginPath(); x.moveTo(-58,16); x.quadraticCurveTo(0,38,58,16); x.quadraticCurveTo(46,44,0,44); x.quadraticCurveTo(-46,44,-58,16); x.fill();
   x.restore(); y += 92;
   line(hindi ? d.func : (FUNC_EN[d.func]||d.func), "76px 'Tiro Devanagari Hindi', serif", t.ink, 64);
+  if(photoImg){
+    var pr = 105, pcx = cx, pcy = y + 58;
+    x.save(); x.beginPath(); x.arc(pcx, pcy, pr, 0, 7); x.closePath(); x.clip();
+    var sc = Math.max((pr*2)/photoImg.width, (pr*2)/photoImg.height);
+    x.drawImage(photoImg, pcx - photoImg.width*sc/2, pcy - photoImg.height*sc/2, photoImg.width*sc, photoImg.height*sc);
+    x.restore();
+    x.beginPath(); x.arc(pcx, pcy, pr, 0, 7); x.strokeStyle = t.accent; x.lineWidth = 7; x.stroke();
+    y += 238;
+  }
   line(hindi ? "हमारे परिवार की ओर से आपको सादर निमंत्रण है" : "Together with their families, you are cordially invited",
        "38px Mukta, sans-serif", t.sub, 108);
   var nameFont = (hasHindi(d.bride)||hasHindi(d.groom))
@@ -716,7 +849,16 @@ function drawCardCanvas(){
 }
 function cardBlob(cb){
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  ready.then(function(){ drawCardCanvas().toBlob(cb, "image/png"); });
+  ready.then(function(){
+    if(state.photo){
+      var img = new Image();
+      img.onload = function(){ drawCardCanvas(img).toBlob(cb, "image/png"); };
+      img.onerror = function(){ drawCardCanvas(null).toBlob(cb, "image/png"); };
+      img.src = state.photo;
+    } else {
+      drawCardCanvas(null).toBlob(cb, "image/png");
+    }
+  });
 }
 $("btnDownload").addEventListener("click", function(){
   var d = details();
@@ -787,6 +929,22 @@ document.querySelectorAll(".order-btn").forEach(function(b){
     }
   });
 });
+
+$("fPhoto").addEventListener("change", function(){
+  var f = this.files && this.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    state.photo = r.result;
+    $("btnPhotoRemove").style.display = "";
+    render(); toast("Photo lag gayi 📸 Card dekho kaisa lag raha hai");
+  };
+  r.readAsDataURL(f);
+});
+$("btnPhotoRemove").addEventListener("click", function(){
+  state.photo = ""; $("fPhoto").value = "";
+  this.style.display = "none"; render(); toast("Photo hata di");
+});
+$("btnShare2").addEventListener("click", function(){ $("btnShare").click(); });
 
 buildDesigns();
 render();
