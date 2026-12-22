@@ -438,6 +438,23 @@
   .pay-box .btn{width:100%;justify-content:center;margin-top:10px}
   .pay-close{margin-top:14px;background:none;border:0;color:var(--muted);font-weight:800;cursor:pointer;padding:8px}
   .pay-note{color:var(--muted);font-size:.94rem;margin:10px 0 0}
+
+  /* ===== Unique features ===== */
+  .unique{border:2px solid var(--gold);background:linear-gradient(160deg,rgba(232,194,104,.16),rgba(125,18,51,.06))}
+  .unique-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media(max-width:560px){.unique-grid{grid-template-columns:1fr}}
+  .unique .btn{justify-content:center;width:100%}
+  .shayari-box{background:var(--surface);border:1.5px dashed var(--gold);border-radius:14px;padding:14px;text-align:center;font-size:1.05rem;line-height:1.6;margin-top:12px}
+  .live-count{display:flex;gap:8px;justify-content:center;margin:12px auto 0;max-width:430px}
+  .live-count div{background:linear-gradient(160deg,#7d1233,#4a081c);color:#fdf3df;border:1.5px solid #e8c268;border-radius:12px;min-width:64px;padding:8px 4px;text-align:center}
+  .live-count b{display:block;font-size:1.35rem;line-height:1}
+  .live-count span{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#eccfa5}
+  #previewStage .wcard{animation:cardFloat 5s ease-in-out infinite}
+  #previewStage.playing .wcard{animation:cardZoom 8s ease-in-out infinite alternate}
+  @keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-8px) rotate(.4deg)}}
+  @keyframes cardZoom{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.07) rotate(1deg)}}
+  @media (prefers-reduced-motion:reduce){#previewStage .wcard{animation:none}}
+  #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Shaadi Card Maker — Free Shaadi Card Online Banaye","url":"https://shaadi-card-maker.sk0814629.workers.dev/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en"],"description":"Free digital wedding invitation maker India ke liye. 24 designs, naam-date-venue bharo, WhatsApp par card bhejo.","offers":[{"@type":"Offer","name":"Free Card","price":"0","priceCurrency":"INR"},{"@type":"Offer","name":"Premium Photo Card","price":"99","priceCurrency":"INR"},{"@type":"Offer","name":"Video Invitation","price":"199","priceCurrency":"INR"},{"@type":"Offer","name":"Full Set","price":"299","priceCurrency":"INR"}]}
@@ -465,7 +482,7 @@
         <a class="btn btn-ghost" href="#designs">24 Designs Dekho</a>
       </div>
       <div class="hero-points">
-        <span>Bilkul Free</span><span>2 Minute Mein Taiyaar</span><span>WhatsApp Par Turant Bhejo</span>
+        <span>Bilkul Free</span><span>2 Minute Mein Taiyaar</span><span>WhatsApp Par Turant Bhejo</span><span>🎵 Music + Shayari + RSVP Free</span>
       </div>
     </div>
     <div class="card-stage" id="heroStage" aria-hidden="true"></div>
@@ -556,6 +573,33 @@
           </label>
         </div>
 
+
+        <div class="panel unique" id="uniquePanel">
+          <h3>✨ Sirf Yahan Milega — Khaas Features (Free)</h3>
+          <p class="hint">Dusri websites par ye nahi milega. Sab kuch yahin, phone par hi chalta hai — koi login nahi.</p>
+          <div class="shayari-box" id="shayariBox">💌 Shayari button dabao, card ke liye pyari si line milegi</div>
+          <div class="unique-grid">
+            <button class="btn btn-maroon" id="btnShayari" type="button">🌹 Nayi Shayari Lao</button>
+            <button class="btn btn-plain" id="btnShayariApply" type="button">✍️ Shayari Card Me Lagao</button>
+            <button class="btn btn-gold" id="btnSuggest" type="button">🔮 Naam Se Design Suggest Karo</button>
+            <button class="btn btn-plain" id="btnHashtag" type="button">#️⃣ Couple Hashtag Banao</button>
+            <button class="btn btn-maroon" id="btnMusic" type="button">🎵 Music Ke Saath Card Dekho</button>
+            <button class="btn btn-plain" id="btnConfetti" type="button">🎉 Confetti Chalao</button>
+          </div>
+          <p class="hint" id="hashtagOut" style="text-align:center;font-weight:800;margin-top:12px"></p>
+          <h4 style="margin:20px 0 4px">✅ Guest RSVP — mehmaan khud confirm karein</h4>
+          <p class="hint">Apna WhatsApp number daalo. Phir har invitation message me ek RSVP line jud jayegi — mehmaan uspar tap karke seedha aapke WhatsApp par "Main aa raha/rahi hu" bhej dega. Kitne log aa rahe hain, pehle se pata chal jayega!</p>
+          <div class="grid2">
+            <label class="f"><span>Aapka WhatsApp number</span>
+              <input type="tel" id="fRsvp" placeholder="9876543210" maxlength="15" autocomplete="off" />
+            </label>
+            <div style="display:flex;align-items:flex-end;padding-bottom:14px">
+              <button class="btn btn-wa" id="btnRsvp" type="button" style="width:100%;justify-content:center">✅ RSVP Message Me Jodo</button>
+            </div>
+          </div>
+          <p class="status" id="rsvpStatus"></p>
+        </div>
+
         <div class="panel" id="sendPanel">
           <h3>📲 Step 4 — Number add karke WhatsApp par bhejo</h3>
           <p class="hint"><b>10, 20, 30 — jitne chaaho number ek hi baar mein daal do.</b> Har line mein ek number, ya comma laga kar. Neeche list ban jayegi — har number ke saamne <b>Bhejo</b> button hoga. <b>WhatsApp auto bulk-send allow nahi karta, isliye ek-ek karke bhejna hai</b> — Bhejo dabao, WhatsApp khulega, Send dabao, wapas aakar agla. Upar progress dikhega kitne bhej diye.</p>
@@ -592,6 +636,7 @@
         <p class="preview-cap" id="previewCap"></p>
         <p class="premium-note" id="premiumNote">💎 Ye <b>Premium design</b> hai — preview free hai. HD card ke liye neeche wale button se UPI par ₹99 pay karo, ya WhatsApp par order karo.</p>
         <p class="countdown" id="countdown"></p>
+        <div class="live-count" id="liveCount" aria-label="Shaadi tak bacha samay"></div>
         <h3 style="text-align:center;margin:20px 0 0">⬇️ Step 3 — Download / Share karo</h3>
         <div class="actions">
           <button class="btn btn-maroon" id="btnDownload" type="button">⬇️ Card Download Karo (Photo)</button>
@@ -683,6 +728,7 @@
       <details><summary>Shaadi card online free me kaise banaye?</summary><p>Design chuno, dulha-dulhan ka naam, date, time aur venue bharo, phir card photo download karo ya WhatsApp par bhej do. 24 designs bilkul free hain.</p></details>
       <details><summary>Kya digital wedding invitation WhatsApp par bhej sakte hain?</summary><p>Haan, sabke WhatsApp number ek saath daalo aur ek-ek karke card aur message WhatsApp par bhej do. Google Map ka link bhi message me jud jata hai.</p></details>
       <details><summary>Premium shaadi card ki keemat kitni hai?</summary><p>Premium photo card ₹99, video invitation ₹199 aur Haldi-Mehndi-Shaadi-Reception full set ₹299 ka hai. UPI app ya QR scan karke payment karo, phir WhatsApp par screenshot bhej do. Seedha WhatsApp order bhi kar sakte ho.</p></details>
+      <details><summary>Is website me khaas kya hai?</summary><p>Shayari generator, naam se design suggestion, couple hashtag, music ke saath card preview, live countdown, confetti aur guest RSVP WhatsApp link — ye sab free hai, bina login ke.</p></details>
       <details><summary>Kya card me photo laga sakte hain?</summary><p>Haan, apni photo upload karke card par preview dekh sakte hain aur photo wala card download bhi kar sakte hain. Photo aapke phone par hi rehti hai.</p></details>
     </div>
   </section>
@@ -863,6 +909,11 @@ function messageText(d){
   if(d.msg) L.push(d.msg);
   L.push(hindi ? "कृपया पधारकर हमें आशीर्वाद दें। 🙏" : "Your presence will be our biggest blessing. 🙏");
   if(d.family) L.push("— " + d.family);
+  if(state.rsvpNum){
+    L.push("");
+    L.push(hindi ? "✅ Aap aa rahe hain? Yahan tap karke confirm karein: https://wa.me/91" + state.rsvpNum + "?text=" + encodeURIComponent("Namaste! Main " + d.func + " me aa raha/rahi hu. Dhanyavaad nimantran ke liye 🙏")
+                 : "✅ Coming? Tap to confirm on WhatsApp: https://wa.me/91" + state.rsvpNum + "?text=" + encodeURIComponent("Hello! I am coming to the celebration. Thank you for the invitation 🙏"));
+  }
   L.push("");
   L.push(hindi ? "💌 Apna free shaadi card yahan banaye: https://shaadi-card-maker.sk0814629.workers.dev/"
                : "💌 Make your free wedding card here: https://shaadi-card-maker.sk0814629.workers.dev/");
@@ -1265,6 +1316,141 @@ $("btnPhotoRemove").addEventListener("click", function(){
   this.style.display = "none"; render(); toast("Photo hata di");
 });
 $("btnShare2").addEventListener("click", function(){ $("btnShare").click(); });
+
+
+/* ---------------- Unique features ---------------- */
+state.rsvpNum = "";
+var SHAYARI = [
+ "Do dil mile, do raaste ek hue,\nAapki duaon se ye pal nek hue. 💌",
+ "Chandni raat me taaron ki baraat hogi,\nAap aaoge to mehfil me baat hogi. ✨",
+ "Phoolon si khushboo, mithaas si baat,\nHamari shaadi me aapka saath, sabse khaas saugaat. 🌸",
+ "Rishta jud raha hai pyaar ke dhaage se,\nAashirwad dene aaiye pure mann se. 🙏",
+ "Dhol bajega, shehnai goonjegi,\nAapke aane se khushiyan dugni hongi. 🎺",
+ "Saat phere, saat vaade, ek nayi kahani,\nAapki upasthiti hi iski sabse badi nishani. 💍",
+ "Mehndi ka rang, haldi ki shaan,\nAapke bina adhoora hai ye jashn-e-shaan. 🌿",
+ "Do parivaar judenge, khushiyan barsengi,\nAap aaoge to raunak dugni hogi. 🎉",
+ "Pyaar ki dor se bandha ye bandhan,\nAaiye, dijiye humein apna aashirwad aur abhinandan. 💖",
+ "Sunehri subah, gulabi shaam hogi,\nAapke saath har ghadi khaas hogi. 🌅",
+ "Bandhan ye janmo ka, saath ye umar bhar ka,\nNimantran hai aapko, dil se, is shubh avsar ka. 💌",
+ "Taaron bhari raat me chand muskurayega,\nAapke aane se aangan jagmagayega. 🌙"
+];
+var shayariIdx = -1;
+function newShayari(){
+  var n; do{ n = Math.floor(Math.random()*SHAYARI.length); }while(n===shayariIdx);
+  shayariIdx = n;
+  $("shayariBox").innerHTML = "🌹 " + esc(SHAYARI[n]).replace(/\n/g,"<br />");
+  return SHAYARI[n];
+}
+$("btnShayari").addEventListener("click", function(){ newShayari(); });
+$("btnShayariApply").addEventListener("click", function(){
+  var line = shayariIdx >= 0 ? SHAYARI[shayariIdx] : newShayari();
+  $("fMsg").value = line.replace(/\n/g," ").slice(0,110);
+  render(); toast("Shayari card ke message me lag gayi 🌹");
+});
+$("btnSuggest").addEventListener("click", function(){
+  var d = details(), key = (d.bride + "♥" + d.groom).toLowerCase(), h = 0;
+  for(var i=0;i<key.length;i++) h = (h*31 + key.charCodeAt(i)) >>> 0;
+  state.theme = h % THEMES.length;
+  render(); confettiBurst(60);
+  toast("🔮 " + firstName(d.bride) + " ♥ " + firstName(d.groom) + " ke naam se design: " + THEMES[state.theme].name);
+});
+$("btnHashtag").addEventListener("click", function(){
+  var d = details();
+  function clean(n){ return firstName(n).replace(/[^A-Za-z0-9]/g,""); }
+  var tag = "#" + clean(d.bride) + "Weds" + clean(d.groom);
+  if(clean(d.bride) && clean(d.groom)){
+    $("hashtagOut").textContent = tag + "  — Instagram caption ke liye copy ho gaya";
+    copyText(tag + " #ShaadiCard #WeddingInvitation");
+    toast("Hashtag copy ho gaya #️⃣ " + tag);
+  } else {
+    $("hashtagOut").textContent = "Hashtag ke liye naam English aksharon me likho";
+  }
+});
+$("btnRsvp").addEventListener("click", function(){
+  var digits = $("fRsvp").value.replace(/\D/g,"");
+  if(digits.length===12 && digits.indexOf("91")===0) digits = digits.slice(2);
+  if(digits.length===11 && digits.charAt(0)==="0") digits = digits.slice(1);
+  if(digits.length!==10 || !/^[6-9]/.test(digits)){
+    $("rsvpStatus").textContent = "⚠️ Sahi 10-digit WhatsApp number daalo";
+    return;
+  }
+  state.rsvpNum = digits; render();
+  $("rsvpStatus").textContent = "✅ RSVP jud gaya! Ab har message me confirm karne ka link jayega. Neeche Message preview me dekho.";
+  toast("RSVP link message me jud gaya ✅");
+});
+/* Live ticking countdown */
+function tickCountdown(){
+  var d = details(), box = $("liveCount");
+  if(!d.date){ box.innerHTML = ""; return; }
+  var p = d.date.split("-"), t = (d.time||"19:00").split(":");
+  var target = new Date(+p[0], +p[1]-1, +p[2], +t[0]||0, +t[1]||0);
+  var diff = target - new Date();
+  if(diff <= 0){ box.innerHTML = ""; return; }
+  var days = Math.floor(diff/86400000), hrs = Math.floor(diff/3600000)%24,
+      min = Math.floor(diff/60000)%60, sec = Math.floor(diff/1000)%60;
+  box.innerHTML = "<div><b>"+days+"</b><span>Din</span></div><div><b>"+hrs+"</b><span>Ghante</span></div>"
+    + "<div><b>"+min+"</b><span>Minute</span></div><div><b>"+sec+"</b><span>Second</span></div>";
+}
+setInterval(tickCountdown, 1000); tickCountdown();
+["fDate","fTime"].forEach(function(id){ $(id).addEventListener("input", tickCountdown); });
+/* Confetti (canvas, no library) */
+function confettiBurst(count){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = document.createElement("canvas"); cv.id = "confettiCanvas";
+  cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+  var ctx = cv.getContext("2d"), colors = ["#e8c268","#b5179e","#1e6b4a","#f28bb4","#ffd93d","#7d1233"], parts = [];
+  for(var i=0;i<(count||140);i++) parts.push({
+    x: innerWidth/2 + (Math.random()-.5)*innerWidth*.7, y: -20 - Math.random()*innerHeight*.3,
+    w: 6+Math.random()*7, h: 8+Math.random()*8, vy: 2.2+Math.random()*3.2,
+    vx: (Math.random()-.5)*2.4, rot: Math.random()*Math.PI, vr: (Math.random()-.5)*.25,
+    c: colors[i%colors.length]
+  });
+  var start = Date.now();
+  (function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(function(q){
+      q.x += q.vx; q.y += q.vy; q.rot += q.vr;
+      ctx.save(); ctx.translate(q.x,q.y); ctx.rotate(q.rot);
+      ctx.fillStyle = q.c; ctx.fillRect(-q.w/2,-q.h/2,q.w,q.h); ctx.restore();
+    });
+    if(Date.now()-start < 3200) requestAnimationFrame(frame); else cv.remove();
+  })();
+}
+$("btnConfetti").addEventListener("click", function(){ confettiBurst(160); toast("🎉 Badhai ho!"); });
+/* Music preview — browser me bani shehnai-jaisi dhun, koi copyright music nahi */
+var audioCtx = null, musicTimer = null, musicOn = false;
+function playNote(freq, when, dur){
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = "sawtooth"; o.frequency.value = freq;
+  var f = audioCtx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1400;
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(.06, when+.06);
+  g.gain.exponentialRampToValueAtTime(.001, when+dur);
+  o.connect(f); f.connect(g); g.connect(audioCtx.destination);
+  o.start(when); o.stop(when+dur+.05);
+}
+function musicLoop(){
+  var notes = [523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25];
+  var t0 = audioCtx.currentTime + .05;
+  notes.forEach(function(n,i){ playNote(n, t0 + i*.42, .5); playNote(n/2, t0 + i*.42, .5); });
+  musicTimer = setTimeout(function(){ if(musicOn) musicLoop(); }, notes.length*420);
+}
+$("btnMusic").addEventListener("click", function(){
+  if(musicOn){
+    musicOn = false; clearTimeout(musicTimer);
+    $("previewStage").classList.remove("playing");
+    this.textContent = "🎵 Music Ke Saath Card Dekho";
+    return;
+  }
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === "suspended") audioCtx.resume();
+  musicOn = true; musicLoop();
+  $("previewStage").classList.add("playing");
+  this.textContent = "⏹️ Music Band Karo";
+  confettiBurst(80);
+  toast("🎵 Dhun ke saath card dekho — video card jaisa feel");
+});
+newShayari();
 
 buildDesigns();
 render();
