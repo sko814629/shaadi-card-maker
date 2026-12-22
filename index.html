@@ -397,6 +397,29 @@
   .broadcast h4{margin:0 0 8px;font-size:1.05rem}
   .broadcast ol{margin:0;padding-left:20px;color:var(--muted)}
   .broadcast li{margin:4px 0}
+  /* ===== Premium luxury designs ===== */
+  .premium-head{margin:26px 0 4px;font-size:1.12rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .premium-head .price-chip{background:linear-gradient(135deg,#8a5a10,#e8c268);color:#2b1a02;font-weight:800;
+    font-size:.8rem;padding:3px 12px;border-radius:999px}
+  .design.premium .thumb{border:2px solid #e8c268;box-shadow:0 14px 30px rgba(138,90,16,.45)}
+  .design.premium .thumb::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,236,180,.35) 48%,transparent 62%)}
+  .design .p-tag{position:absolute;top:6px;right:6px;z-index:2;background:linear-gradient(135deg,#8a5a10,#e8c268);
+    color:#2b1a02;font-weight:800;font-size:.58rem;letter-spacing:.04em;padding:2px 7px;border-radius:999px;
+    white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  .design .p-crown{position:absolute;top:5px;left:7px;z-index:2;font-size:.85rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+  .design.premium .t-name{color:#8a5a10}
+  @media (prefers-color-scheme:dark){.design.premium .t-name{color:var(--gold2)}}
+  .wcard.premium-card{box-shadow:0 42px 90px rgba(0,0,0,.6),0 0 0 2px #e8c268,0 0 34px rgba(232,194,104,.45)}
+  .wcard.premium-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,236,180,.16) 48%,transparent 62%)}
+  .wcard .p-ribbon{position:absolute;top:18px;right:-42px;z-index:3;transform:rotate(38deg);
+    background:linear-gradient(135deg,#8a5a10,#e8c268);color:#2b1a02;font-weight:800;font-size:.78rem;
+    letter-spacing:.14em;padding:6px 52px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+  .premium-note{display:none;text-align:center;font-weight:700;color:#8a5a10;background:linear-gradient(135deg,rgba(232,194,104,.22),rgba(138,90,16,.12));
+    border:1.5px solid #e8c268;border-radius:14px;padding:11px 14px;margin:14px auto 0;max-width:430px}
+  @media (prefers-color-scheme:dark){.premium-note{color:var(--gold2)}}
+  .premium-note.show{display:block}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Shaadi Card Maker — Free Shaadi Card Online Banaye","url":"https://shaadi-card-maker.sk0814629.workers.dev/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["hi","en"],"description":"Free digital wedding invitation maker India ke liye. 24 designs, naam-date-venue bharo, WhatsApp par card bhejo.","offers":[{"@type":"Offer","name":"Free Card","price":"0","priceCurrency":"INR"},{"@type":"Offer","name":"Premium Photo Card","price":"99","priceCurrency":"INR"},{"@type":"Offer","name":"Video Invitation","price":"199","priceCurrency":"INR"},{"@type":"Offer","name":"Full Set","price":"299","priceCurrency":"INR"}]}
@@ -450,9 +473,12 @@
     <div class="maker">
       <div>
         <div class="panel" id="designs">
-          <h3>🎨 Step 1 — Design chuno <small style="color:var(--muted);font-weight:600">(24 designs)</small></h3>
+          <h3>🎨 Step 1 — Design chuno <small style="color:var(--muted);font-weight:600">(24 free designs)</small></h3>
           <p class="hint">Har design ka rang aur style alag hai. Tap karte hi card badal jayega.</p>
-          <div class="designs" id="designGrid" role="group" aria-label="Card designs"></div>
+          <div class="designs" id="designGrid" role="group" aria-label="Free card designs"></div>
+          <h4 class="premium-head">💎 Premium Luxury Designs <span class="price-chip">₹99 / card</span></h4>
+          <p class="hint">Mehnge wale royal designs — preview bilkul free dekho, apna naam-photo laga kar check karo. Pasand aaye to download ki jagah WhatsApp par order karo, HD card ₹99 mein mil jayega.</p>
+          <div class="designs" id="premiumGrid" role="group" aria-label="Premium luxury card designs"></div>
         </div>
 
         <div class="panel">
@@ -546,6 +572,7 @@
       <div class="sticky">
         <div class="card-stage" id="previewStage"></div>
         <p class="preview-cap" id="previewCap"></p>
+        <p class="premium-note" id="premiumNote">💎 Ye <b>Premium design</b> hai — preview free hai. HD card ke liye neeche wale button se WhatsApp par ₹99 mein order karo.</p>
         <p class="countdown" id="countdown"></p>
         <h3 style="text-align:center;margin:20px 0 0">⬇️ Step 3 — Download / Share karo</h3>
         <div class="actions">
@@ -680,6 +707,18 @@ var THEMES = [
  {name:"Crimson Red", bg1:"#c1121f", bg2:"#780000", accent:"#ffd60a", ink:"#fff5e6", sub:"#f5c6b8", pat:"pat-arch"},
  {name:"Teal Mor", bg1:"#0e7c86", bg2:"#074a52", accent:"#ffe8a3", ink:"#ecfeff", sub:"#b5e3e8", pat:"pat-dots"}
 ];
+/* Premium luxury designs — free se saaf zyada royal/mehnge */
+var PREMIUM_THEMES = [
+ {name:"Royal Gold Palace", premium:true, lay:"arch", bg1:"#3d0a1e", bg2:"#17030d", accent:"#f0d488", ink:"#fff6dd", sub:"#e8cf9a", pat:"pat-arch"},
+ {name:"Maroon Velvet", premium:true, lay:"mandala", bg1:"#6d0f2e", bg2:"#2b0413", accent:"#f2c14e", ink:"#fff3e0", sub:"#eec9a8", pat:"pat-dots"},
+ {name:"Black Gold Luxury", premium:true, lay:"modern", bg1:"#1c1a17", bg2:"#000000", accent:"#e8c268", ink:"#f7efdd", sub:"#cfc3a8", pat:"pat-stripes"},
+ {name:"Palace Arch Ivory", premium:true, lay:"arch", bg1:"#fdf6e3", bg2:"#ecd9ae", accent:"#9a6b14", ink:"#4a2c05", sub:"#7a5518", pat:"pat-arch"},
+ {name:"Floral Luxury Rose", premium:true, lay:"floral", bg1:"#4a0e2e", bg2:"#20040f", accent:"#f7b2c4", ink:"#ffeef5", sub:"#f3c6d4", pat:"pat-bloom"},
+ {name:"Emerald Royal", premium:true, lay:"oval", bg1:"#063d2e", bg2:"#021f17", accent:"#f0d488", ink:"#eafff3", sub:"#b9e4cd", pat:"pat-dots"},
+ {name:"Sapphire Shahi", premium:true, lay:"kalash", bg1:"#0d1b4c", bg2:"#04082a", accent:"#f2d38a", ink:"#eef2ff", sub:"#bcc7ee", pat:"pat-arch"},
+ {name:"Golden Kalash", premium:true, lay:"kalash", bg1:"#7a4a08", bg2:"#3d2202", accent:"#ffe9a8", ink:"#fff8e6", sub:"#f2ddae", pat:"pat-dots"}
+];
+var ALL_THEMES = THEMES.concat(PREMIUM_THEMES);
 var state = { theme: 0, numbers: [], sent: {}, photo: "" };
 /* 24 designs = 8 asli layouts x 3 rang. Adjacent design hamesha alag layout. */
 var LAYOUTS = ["arch","floral","modern","band","mandala","kalash","oval","split",
@@ -743,8 +782,9 @@ var DIYA = '<svg class="diya" viewBox="0 0 64 34" fill="none" aria-hidden="true"
 function cardHTML(d, t){
   var hindi = d.lang !== "en";
   var nameCls = (hasHindi(d.bride) || hasHindi(d.groom)) ? "names hindi" : "names";
-  return '<div class="wcard lay-'+t.lay+'" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+';--c-sub:'+t.sub+';--bg2:'+t.bg2+'">'
+  return '<div class="wcard lay-'+t.lay+(t.premium?' premium-card':'')+'" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+';--c-sub:'+t.sub+';--bg2:'+t.bg2+'">'
     + '<div class="pat '+t.pat+'"></div>' + (MOTIFS[t.lay]||'') + '<div class="frame"></div>'
+    + (t.premium ? '<div class="p-ribbon">💎 PREMIUM</div>' : '')
     + CORNER.replace("%CLS%","c-tl") + CORNER.replace("%CLS%","c-tr")
     + CORNER.replace("%CLS%","c-bl") + CORNER.replace("%CLS%","c-br")
     + '<div class="in">'
@@ -793,9 +833,12 @@ function messageText(d){
 
 /* ---------------- Render ---------------- */
 function render(){
-  var d = details(), t = THEMES[state.theme];
+  var d = details(), t = ALL_THEMES[state.theme];
   $("previewStage").innerHTML = cardHTML(d, t);
-  $("previewCap").textContent = "Design: " + t.name + "  •  " + d.bride + " ♥ " + d.groom;
+  $("previewCap").textContent = "Design: " + t.name + (t.premium ? " 💎 Premium ₹99" : " (Free)") + "  •  " + d.bride + " ♥ " + d.groom;
+  $("premiumNote").classList.toggle("show", !!t.premium);
+  $("btnDownload").textContent = t.premium ? "💎 Premium Design Order Karo — ₹99 (WhatsApp)" : "⬇️ Card Download Karo (Photo)";
+  $("btnShare2").textContent = t.premium ? "💬 WhatsApp Par Order Karo — ₹99" : "📤 Card Share Karo (WhatsApp / Instagram)";
   $("msgPreview").textContent = messageText(d);
   var cd = $("countdown"), dt = dateObj(d);
   if(dt){
@@ -807,28 +850,34 @@ function render(){
       : "💐 Shaadi ho gayi — badhai ho!";
     cd.classList.add("show");
   } else { cd.classList.remove("show"); }
-  var grid = $("designGrid").children;
-  for(var i=0;i<grid.length;i++) grid[i].setAttribute("aria-pressed", i===state.theme ? "true" : "false");
+  ["designGrid","premiumGrid"].forEach(function(gid){
+    var grid = $(gid).children;
+    for(var i=0;i<grid.length;i++) grid[i].setAttribute("aria-pressed", +grid[i].getAttribute("data-i")===state.theme ? "true" : "false");
+  });
   updateSendBtn();
+}
+function designBtn(t, i, d){
+  var deco = {floral:'<span class="deco">🌸</span>',band:'<span class="deco d-top"></span><span class="deco d-bot"></span>',
+    mandala:'<span class="deco">✿</span>',kalash:'<span class="deco">🏺</span>',split:'<span class="deco"></span>'}[t.lay] || '';
+  return '<button type="button" class="design t-lay-'+t.lay+(t.premium?' premium':'')+'" data-i="'+i+'" aria-pressed="false" aria-label="'+esc(t.name)+(t.premium?' premium design, 99 rupaye':' design')+' chuno">'
+    + '<span class="thumb" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+'">' + deco
+    + (t.premium ? '<span class="p-crown">👑</span><span class="p-tag">💎 PREMIUM ₹99</span>' : '')
+    + '<span class="t-func">शुभ विवाह</span>'
+    + '<span class="t-names">'+esc(firstName(d.bride))+'</span>'
+    + '<span class="t-heart">♥</span>'
+    + '<span class="t-names">'+esc(firstName(d.groom))+'</span>'
+    + '</span><span class="t-name">'+esc(t.name)+'</span></button>';
 }
 function buildDesigns(){
   var d = details();
-  $("designGrid").innerHTML = THEMES.map(function(t,i){
-    var deco = {floral:'<span class="deco">🌸</span>',band:'<span class="deco d-top"></span><span class="deco d-bot"></span>',
-      mandala:'<span class="deco">✿</span>',kalash:'<span class="deco">🏺</span>',split:'<span class="deco"></span>'}[t.lay] || '';
-    return '<button type="button" class="design t-lay-'+t.lay+'" data-i="'+i+'" aria-pressed="false" aria-label="'+esc(t.name)+' design chuno">'
-      + '<span class="thumb" style="background:linear-gradient(160deg,'+t.bg1+','+t.bg2+');--c-accent:'+t.accent+';--c-ink:'+t.ink+'">' + deco
-      + '<span class="t-func">शुभ विवाह</span>'
-      + '<span class="t-names">'+esc(firstName(d.bride))+'</span>'
-      + '<span class="t-heart">♥</span>'
-      + '<span class="t-names">'+esc(firstName(d.groom))+'</span>'
-      + '</span><span class="t-name">'+esc(t.name)+'</span></button>';
-  }).join("");
-  Array.prototype.forEach.call($("designGrid").children, function(btn){
+  $("designGrid").innerHTML = THEMES.map(function(t,i){ return designBtn(t, i, d); }).join("");
+  $("premiumGrid").innerHTML = PREMIUM_THEMES.map(function(t,j){ return designBtn(t, THEMES.length + j, d); }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#designGrid .design, #premiumGrid .design"), function(btn){
     btn.addEventListener("click", function(){
       state.theme = +btn.getAttribute("data-i");
       render();
-      toast(THEMES[state.theme].name + " design lag gaya ✨");
+      var t = ALL_THEMES[state.theme];
+      toast(t.premium ? "💎 " + t.name + " premium design — preview free, HD card ₹99 order se" : t.name + " design lag gaya ✨");
     });
   });
 }
@@ -934,7 +983,7 @@ $("btnSendAll").addEventListener("click", function(){
 
 /* ---------------- Card photo (canvas) ---------------- */
 function drawCardCanvas(photoImg){
-  var d = details(), t = THEMES[state.theme], hindi = d.lang !== "en";
+  var d = details(), t = ALL_THEMES[state.theme], hindi = d.lang !== "en";
   var W = 1080, H = 1350;
   var cv = document.createElement("canvas"); cv.width = W*2; cv.height = H*2;
   var x = cv.getContext("2d"); x.scale(2,2); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
@@ -977,6 +1026,16 @@ function drawCardCanvas(photoImg){
     x.quadraticCurveTo(W/2+70,262,W/2+82,140); x.closePath(); x.fill(); }
   x.restore();
   /* frames */
+  if(t.premium){ /* gold foil double frame + corner gems */
+    var fg = x.createLinearGradient(0,0,W,H);
+    fg.addColorStop(0,"#8a5a10"); fg.addColorStop(.5,"#f7e3a1"); fg.addColorStop(1,"#8a5a10");
+    x.strokeStyle = fg; x.lineWidth = 12; x.strokeRect(24,24,W-48,H-48);
+    x.lineWidth = 3; x.strokeRect(48,48,W-96,H-96);
+    x.fillStyle = "#f0d488";
+    [[24,24],[W-24,24],[24,H-24],[W-24,H-24]].forEach(function(c){
+      x.save(); x.translate(c[0],c[1]); x.rotate(Math.PI/4); x.fillRect(-13,-13,26,26); x.restore();
+    });
+  }
   x.strokeStyle = t.accent; x.lineWidth = 4;
   if(t.lay !== "modern" && t.lay !== "split" && t.lay !== "arch" && t.lay !== "oval") x.strokeRect(42,42,W-84,H-84);
   x.globalAlpha = .65; x.lineWidth = 2; x.strokeRect(60,60,W-120,H-120); x.globalAlpha = 1;
@@ -1042,7 +1101,9 @@ function cardBlob(cb){
     }
   });
 }
+function isPremium(){ return !!ALL_THEMES[state.theme].premium; }
 $("btnDownload").addEventListener("click", function(){
+  if(isPremium()){ orderPremiumDesign(); return; }
   var d = details();
   cardBlob(function(blob){
     var a = document.createElement("a");
@@ -1054,6 +1115,7 @@ $("btnDownload").addEventListener("click", function(){
   });
 });
 $("btnShare").addEventListener("click", function(){
+  if(isPremium()){ orderPremiumDesign(); return; }
   var d = details(), text = messageText(d);
   cardBlob(function(blob){
     var file = new File([blob], "shaadi-card.png", {type:"image/png"});
@@ -1099,6 +1161,19 @@ $("fNums").addEventListener("input", parseNumbers);
 /* ---------------- Premium order (WhatsApp) ---------------- */
 /* Sunil: apna WhatsApp number yahan daalo, country code ke saath, bina + ke. Example: "919876543210" */
 var ORDER_WHATSAPP = "";
+function orderPremiumDesign(){
+  var t = ALL_THEMES[state.theme], d = details();
+  var msg = "Namaste! Mujhe Shaadi Card Maker se Premium Design '" + t.name + "' (₹99) order karna hai."
+    + " Naam: " + d.bride + " ♥ " + d.groom + (d.date ? ", Date: " + fmtDate(d, d.lang) : "") + ". Kripya detail bata dijiye.";
+  if(ORDER_WHATSAPP){
+    window.open("https://wa.me/" + ORDER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  } else {
+    copyText(msg);
+    toast("💎 Premium order message copy ho gaya 📋 WhatsApp number jald hi judega — ₹99 plan");
+    var sec = document.getElementById("premium");
+    if(sec) sec.scrollIntoView({behavior:"smooth"});
+  }
+}
 document.querySelectorAll(".order-btn").forEach(function(b){
   b.addEventListener("click", function(){
     var plan = b.getAttribute("data-plan");
