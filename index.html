@@ -397,6 +397,18 @@
   .broadcast h4{margin:0 0 8px;font-size:1.05rem}
   .broadcast ol{margin:0;padding-left:20px;color:var(--muted)}
   .broadcast li{margin:4px 0}
+  /* ===== Bade share buttons: banda khud select kare ===== */
+  .share-box{max-width:460px;margin:18px auto 0;text-align:center}
+  .share-box h3{margin:0 0 6px;font-size:1.25rem}
+  .share-box .share-hint{color:var(--muted);margin:0 0 14px;font-size:.98rem}
+  .share-grid{display:grid;gap:12px}
+  .share-btn{width:100%;min-height:68px;border-radius:18px;padding:13px 18px;font-size:1.12rem;
+    font-weight:800;line-height:1.25;flex-direction:column;gap:2px;text-align:center}
+  .share-btn small{font-size:.86rem;font-weight:600;opacity:.92}
+  .share-group{background:linear-gradient(135deg,#128c7e,#075e54);color:#fff}
+  .share-broadcast{background:linear-gradient(135deg,#b7791f,#8a5a10);color:#fff8e6}
+  .share-note{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+  .broadcast.flash{outline:3px solid var(--gold);outline-offset:3px}
   /* ===== Premium luxury designs ===== */
   .premium-head{margin:26px 0 4px;font-size:1.12rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .premium-head .price-chip{background:linear-gradient(135deg,#8a5a10,#e8c268);color:#2b1a02;font-weight:800;
@@ -788,14 +800,16 @@
             <button class="btn btn-plain" id="btnShare" type="button">📤 Card + Message Share Karo</button>
           </div>
           <div class="note"><b>Ek chhoti si baat:</b> WhatsApp ek saath sabko auto-send nahi karne deta, isliye har number ke liye WhatsApp khulega — bas <b>Send</b> dabana hai, phir yahan wapas aakar button dabao, agla number khul jayega. Card ki photo bhejni ho to pehle <b>Card Download</b> karo, ya upar wala <b>Share</b> button use karo — usme photo + message dono jate hain.</div>
-          <div class="broadcast"><h4>📣 Ek baar me sabko bhejna hai? WhatsApp Broadcast list banao (256 log tak)</h4>
+          <div class="broadcast" id="broadcastGuide"><h4>📣 Zyada logo ko bhejo — WhatsApp Broadcast (ek baar me 256 log tak)</h4>
           <ol>
-            <li>WhatsApp kholo → upar <b>⋮ menu</b> → <b>New broadcast</b> (iPhone: Chats → Broadcast Lists → New List)</li>
-            <li>Rishtedaaron ke naam tick karke list bana lo — ek baar me <b>256 log</b> tak</li>
-            <li>Yahan se <b>Card Download</b> karo aur <b>Message Copy</b> karo, phir broadcast list me photo + message bhej do</li>
+            <li>Yahan <b>Card Download</b> karo, phir neeche wala button dabakar <b>message copy</b> karo</li>
+            <li><b>WhatsApp</b> kholo → upar <b>⋮ menu</b> → <b>New broadcast</b> (iPhone: Chats → Broadcast Lists → New List)</li>
+            <li>Apne log <b>khud select</b> karo — ek baar me <b>256 log</b> tak — phir <b>✓</b> dabao</li>
+            <li>Broadcast chat me card ki <b>photo lagao</b>, copy kiya message <b>paste</b> karo, <b>Send</b> dabao</li>
             <li>Har bande ko message alag chat me jayega, kisi ko dusre ka number nahi dikhega</li>
           </ol>
-          <p class="hint" style="margin:8px 0 0">Dhyan do: broadcast sirf unhi ko pahunchta hai jinhone aapka number save kiya ho. Baaki logon ke liye upar wali number list se ek-ek karke bhejo.</p></div>
+          <div class="actions"><button class="btn btn-wa" id="btnBroadcastCopy" type="button">📋 Broadcast Ke Liye Message Copy Karo</button></div>
+          <p class="hint" style="margin:10px 0 0"><b>Dhyan do:</b> broadcast sirf unhi ko pahunchta hai jinhone <b>aapka number save</b> kiya ho. Baaki logon ke liye upar wali 30 number list se <b>ek-ek karke</b> bhejo — website auto bulk-send nahi karti, WhatsApp allow nahi karta.</p></div>
           <h3 style="margin-top:24px">Message preview</h3>
           <p class="hint">Yahi message WhatsApp par jayega:</p>
           <div class="msgbox" id="msgPreview"></div>
@@ -811,11 +825,20 @@
         <p class="premium-note" id="premiumNote">💎 Ye <b>Premium design</b> hai — preview free hai. HD card ke liye neeche wale button se UPI par ₹99 pay karo, ya WhatsApp par order karo.</p>
         <p class="countdown" id="countdown"></p>
         <div class="live-count" id="liveCount" aria-label="Shaadi tak bacha samay"></div>
-        <h3 style="text-align:center;margin:20px 0 0">⬇️ Step 3 — Download / Share karo</h3>
+        <h3 style="text-align:center;margin:20px 0 0">⬇️ Step 3 — Card download karo</h3>
         <div class="actions">
           <button class="btn btn-maroon" id="btnDownload" type="button">⬇️ Card Download Karo (Photo)</button>
-          <button class="btn btn-wa" id="btnShare2" type="button">📤 Card Share Karo (WhatsApp / Instagram)</button>
-          <a class="btn btn-plain" href="#sendPanel" style="text-decoration:none">📲 Step 4 — Number Add Karke Bhejo</a>
+        </div>
+        <div class="share-box" aria-label="Card bhejo">
+          <h3>📲 Card Bhejo — Khud Select Karo</h3>
+          <p class="share-hint">Button dabao, phir phone par <b>WhatsApp, group ya contact khud chuno</b>. Card photo + nimantran message saath jayega.</p>
+          <div class="share-grid">
+            <button class="btn btn-wa share-btn" id="btnShareWa" type="button">💬 WhatsApp Par Bhejo<small>Contact ya group khud select karo</small></button>
+            <button class="btn share-group share-btn" id="btnShareGroup" type="button">👥 Group Me Bhejo<small>Share khulega — apna WhatsApp group chuno</small></button>
+            <button class="btn btn-plain share-btn" id="btnCopyLink" type="button">🔗 Link Copy Karo<small>Nimantran message + site link copy hoga</small></button>
+            <button class="btn share-broadcast share-btn" id="btnBroadcast" type="button">📣 Zyada Logo Ko Bhejo<small>Broadcast guide — ek baar me 256 log tak</small></button>
+          </div>
+          <p class="share-note">Number daalkar bhejna hai? <a href="#sendPanel">Step 4 me 30 number tak daalo</a> — wahan ek-ek karke bhejna hoga, auto bulk-send nahi hota.</p>
         </div>
         <div class="note">Download ki hui photo <b>Instagram story, status aur WhatsApp</b> — har jagah chalegi. Size 2160×2700 HD hai, bilkul saaf dikhegi.</div>
       </div>
@@ -1125,7 +1148,6 @@ function render(){
   $("previewCap").textContent = "Design: " + t.name + (t.premium ? " 💎 Premium ₹99" : " (Free)") + "  •  " + d.bride + " ♥ " + d.groom;
   $("premiumNote").classList.toggle("show", !!t.premium);
   $("btnDownload").textContent = t.premium ? "💎 Premium Design — UPI Se ₹99 Pay Karo" : "⬇️ Card Download Karo (Photo)";
-  $("btnShare2").textContent = t.premium ? "💬 WhatsApp Par Order Karo — ₹99" : "📤 Card Share Karo (WhatsApp / Instagram)";
   $("msgPreview").textContent = messageText(d);
   var cd = $("countdown"), dt = dateObj(d);
   if(dt){
@@ -1401,21 +1423,51 @@ $("btnDownload").addEventListener("click", function(){
     toast("Card download ho gaya ⬇️ Ab WhatsApp / Instagram par lagao");
   });
 });
-$("btnShare").addEventListener("click", function(){
+/* Share: phone ka share sheet khulta hai, banda khud WhatsApp/group/contact select karta hai.
+   Share API na ho to wa.me khulta hai, wahan bhi banda khud select karta hai. */
+function shareCard(mode){
   if(isPremium()){ orderPremiumWhatsApp(); return; }
   var d = details(), text = messageText(d);
+  var waFallback = function(){
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    toast(mode === "group"
+      ? "WhatsApp khul gaya 👥 Apna group select karke Send dabao. Photo ke liye Card Download karke lagao"
+      : "WhatsApp khul gaya 💬 Contact ya group select karke Send dabao. Photo ke liye Card Download karke lagao");
+  };
   cardBlob(function(blob){
     var file = new File([blob], "shaadi-card.png", {type:"image/png"});
     if(navigator.canShare && navigator.canShare({files:[file]})){
       navigator.share({files:[file], text:text, title:"Shaadi ka Nimantran 💌"})
-        .catch(function(){});
+        .then(function(){ toast("Card bhej diya 🎉"); })
+        .catch(function(err){ if(!err || err.name !== "AbortError") waFallback(); });
     } else if(navigator.share){
-      navigator.share({text:text, title:"Shaadi ka Nimantran 💌"}).catch(function(){});
-      toast("Photo ke liye Card Download wala button use karo ⬇️");
+      navigator.share({text:text, title:"Shaadi ka Nimantran 💌",
+        url:"https://shaadi-card-maker.sk0814629.workers.dev/"})
+        .catch(function(err){ if(!err || err.name !== "AbortError") waFallback(); });
+      toast("Photo bhejni ho to pehle Card Download karo ⬇️");
     } else {
-      copyText(text);
-      toast("Message copy ho gaya 📋 Card photo download karke saath bhej do");
+      waFallback();
     }
+  });
+}
+$("btnShare").addEventListener("click", function(){ shareCard("wa"); });
+$("btnShareWa").addEventListener("click", function(){ shareCard("wa"); });
+$("btnShareGroup").addEventListener("click", function(){ shareCard("group"); });
+$("btnCopyLink").addEventListener("click", function(){
+  copyText(messageText(details())).then(function(){
+    toast("Link copy ho gaya 🔗 WhatsApp group ya chat me paste karke bhej do");
+  });
+});
+$("btnBroadcast").addEventListener("click", function(){
+  var g = $("broadcastGuide");
+  g.scrollIntoView({behavior:"smooth", block:"center"});
+  g.classList.add("flash");
+  setTimeout(function(){ g.classList.remove("flash"); }, 2600);
+  toast("📣 Broadcast guide dekho — WhatsApp me 256 log tak khud select karo");
+});
+$("btnBroadcastCopy").addEventListener("click", function(){
+  copyText(messageText(details())).then(function(){
+    toast("Message copy ho gaya 📋 Ab WhatsApp Broadcast me photo ke saath paste karo");
   });
 });
 function copyText(t){
@@ -1513,7 +1565,6 @@ $("btnPhotoRemove").addEventListener("click", function(){
   state.photo = ""; $("fPhoto").value = "";
   this.style.display = "none"; render(); toast("Photo hata di");
 });
-$("btnShare2").addEventListener("click", function(){ $("btnShare").click(); });
 
 
 /* ---------------- Unique features ---------------- */
